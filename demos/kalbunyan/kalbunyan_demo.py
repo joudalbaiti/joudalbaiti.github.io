@@ -11,7 +11,9 @@ Live version of https://github.com/joudalbaiti/kalbunyan running the original tr
      otherwise fingerspell the token letter by letter
   6. Join the clips into one video
 
-The models and videos are fetched once from Google Drive. The LSTM runs in plain numpy
+AraBERT and the SSHI videos are fetched once from Google Drive; the LSTM weights
+(float16, same 93% cluster agreement) and the dataset index ship with this file. The
+dataset embeddings are recomputed once at start-up. The LSTM runs in plain numpy
 (same math as Keras: gates i, f, c, o; sigmoid / tanh; bidirectional concat), so no
 TensorFlow is needed on the Space.
 """
@@ -28,10 +30,10 @@ from difflib import SequenceMatcher
 import gradio as gr
 import numpy as np
 
-MODEL_FOLDER_ID = "1i2DeimtFiixVEhY5BtI7axv4MIm6DRCX"   # fine_tuned_arabert (+ df.pkl)
+MODEL_FOLDER_ID = "1i2DeimtFiixVEhY5BtI7axv4MIm6DRCX"   # fine_tuned_arabert
 VIDEO_FOLDER_ID = "112H561sX161ut8ls5PxLpRdFfRWzEzqH"   # SSHI sign videos
-LSTM_FILE_ID = "1SRoazZU6UQMlJKntVj8hKLJqQsK5dm14"      # lstm.h5
 
+HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.environ.get("KALBUNYAN_CACHE", "/tmp/kalbunyan")
 MODEL_DIR = os.path.join(CACHE, "fine_tuned_arabert")
 VIDEO_DIR = os.path.join(CACHE, "videos")
@@ -102,28 +104,23 @@ def clean_user_input(text, phrases):
 
 # ------------------------------------------------------------------ BiLSTM in numpy
 def _load_lstm(path):
-    import h5py
-    w = {}
-    with h5py.File(path, "r") as f:
-        def walk(g, p=""):
-            for k, v in g.items():
-                if hasattr(v, "shape"):
-                    w[f"{p}/{k}".strip("/")] = np.array(v)
-                else:
-                    walk(v, f"{p}/{k}")
-        walk(f["model_weights"])
-    names = sorted({k.split("/")[0] for k in w if k.startswith("bidirectional")})
+    import base64
+    import io
+    with open(path) as f:
+        w = dict(np.load(io.BytesIO(base64.b64decode(f.read()))))
+    w = {k: v.astype(np.float32) for k, v in w.items()}
+    names = sorted({k.split("__")[0] for k in w if k.startswith("bidirectional")})
 
     def part(layer, direction, suffix):
         for k, v in w.items():
-            if k.startswith(names[layer] + "/") and f"{direction}_lstm" in k and k.endswith("/" + suffix):
+            if k.startswith(names[layer]) and f"{direction}_lstm" in k and k.endswith("__" + suffix):
                 return v
         raise KeyError((layer, direction, suffix))
 
     cells = {(layer, d): (part(layer, d, "kernel"), part(layer, d, "recurrent_kernel"), part(layer, d, "bias"))
              for layer in (0, 1) for d in ("forward", "backward")}
-    dense_k = next(v for k, v in w.items() if k.startswith("dense") and k.endswith("kernel"))
-    dense_b = next(v for k, v in w.items() if k.startswith("dense") and k.endswith("bias"))
+    dense_k = next(v for k, v in w.items() if k.startswith("dense") and k.endswith("__kernel"))
+    dense_b = next(v for k, v in w.items() if k.startswith("dense") and k.endswith("__bias"))
     return cells, dense_k, dense_b
 
 
@@ -173,20 +170,18 @@ def _ensure_loaded():
         for name in ["config.json", "model.safetensors", "tokenizer.json", "tokenizer_config.json",
                      "special_tokens_map.json", "vocab.txt"]:
             _download(files[name], os.path.join(MODEL_DIR, name))
-        df_path = _download(files["df.pkl"], os.path.join(CACHE, "df.pkl"))
-        lstm_path = _download(LSTM_FILE_ID, os.path.join(CACHE, "lstm.h5"))
 
         torch.set_num_threads(max(1, os.cpu_count() or 1))
         _state["tok"] = AutoTokenizer.from_pretrained(MODEL_DIR)
         _state["bert"] = AutoModel.from_pretrained(MODEL_DIR).eval()
-        _state["lstm"] = _load_lstm(lstm_path)
+        _state["lstm"] = _load_lstm(os.path.join(HERE, "kalbunyan_lstm.b64"))
 
-        df = pd.read_pickle(df_path)
-        _state["emb"] = np.stack([np.asarray(e, np.float32).reshape(-1) for e in df["embeddings"]])
+        idx = pd.read_csv(os.path.join(HERE, "kalbunyan_index.csv"), encoding="utf-8")
+        _state["cluster"] = idx["cluster"].to_numpy()
+        _state["text"] = idx["text"].astype(str).tolist()
+        _state["video"] = idx["video"].astype(str).tolist()
+        _state["emb"] = _dataset_embeddings([clean_text(t) for t in _state["text"]])
         _state["emb_norm"] = _state["emb"] / np.linalg.norm(_state["emb"], axis=1, keepdims=True)
-        _state["cluster"] = df["Cluster"].to_numpy()
-        _state["text"] = df["Arabic text"].astype(str).tolist()
-        _state["video"] = df["ARSL Translation"].astype(str).tolist()
         # multi-word dataset phrases (cleaned) stay one token, longest first
         _state["phrases"] = sorted({clean_text(t) for t in _state["text"] if len(clean_text(t).split()) > 1},
                                    key=len, reverse=True)
@@ -200,6 +195,33 @@ def embed(text):
         inputs = _state["tok"](text, return_tensors="pt", truncation=True, padding=True)
         out = _state["bert"](**inputs)
         return out.last_hidden_state.mean(dim=1).numpy().astype(np.float32)
+
+
+def _dataset_embeddings(texts):
+    """Same embeddings as the paper's df.pkl: one text at a time, mean over all tokens.
+    Texts with the same token count are batched together, so there is no padding."""
+    import torch
+    cache = os.path.join(CACHE, "dataset_emb.npy")
+    if os.path.exists(cache):
+        arr = np.load(cache)
+        if arr.shape[0] == len(texts):
+            return arr
+    tok = _state["tok"]
+    ids = [tok(t, truncation=True)["input_ids"] for t in texts]
+    groups = {}
+    for i, x in enumerate(ids):
+        groups.setdefault(len(x), []).append(i)
+    out = np.zeros((len(texts), _state["bert"].config.hidden_size), np.float32)
+    with torch.no_grad():
+        for _, members in groups.items():
+            for s in range(0, len(members), 128):
+                chunk = members[s:s + 128]
+                batch = torch.tensor([ids[i] for i in chunk])
+                h = _state["bert"](input_ids=batch).last_hidden_state.mean(dim=1).numpy()
+                out[chunk] = h
+    os.makedirs(CACHE, exist_ok=True)
+    np.save(cache, out)
+    return out
 
 
 def _video_path(name):
