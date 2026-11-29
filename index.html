@@ -113,6 +113,28 @@ html[data-lang="ar"] .role{max-width:20ch;line-height:1.45}
 .tok .pre{color:var(--teal);font-weight:500;padding-inline-end:5px;margin-inline-end:5px;border-inline-end:1px solid rgba(167,139,250,.5)}
 .lab .foot{margin:14px 0 0;font-size:13px;color:var(--muted)}
 
+/* live paper demo */
+.fsa{margin-top:20px}
+.fsa h3{font-size:19px;font-weight:500;margin:0 0 6px}
+#fs-src{width:100%;font-family:"Readex Pro",sans-serif;font-size:18px;line-height:1.7;direction:rtl;
+  color:var(--text);background:var(--night);border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;resize:vertical;min-height:84px}
+#fs-src:focus{border-color:var(--teal);outline:none}
+.fsa .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px}
+.fsa .status{color:var(--muted);font-size:14px}
+.fs-out{margin-top:18px;display:none}
+.fs-out.on{display:block}
+.fs-label{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:16px 18px;border-radius:12px;background:var(--night);border:1px solid var(--line)}
+.fs-label b{font-family:"Readex Pro",sans-serif;font-size:30px;font-weight:600}
+.fs-label span{color:var(--muted);font-size:14.5px}
+.fs-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media (max-width:640px){.fs-grid{grid-template-columns:1fr}}
+.fs-card{padding:14px 16px;border-radius:12px;border:1px solid var(--line)}
+.fs-card h4{margin:0 0 8px;font-size:14px;font-weight:500;color:var(--muted)}
+.fs-card ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px}
+.fs-card li{display:flex;justify-content:space-between;gap:10px}
+.fs-card .ar{font-family:"Readex Pro",sans-serif;direction:rtl}
+
 /* sections */
 section.block{padding-block:88px;border-top:1px solid var(--line)}
 @media (max-width:600px){section.block{padding-block:64px}}
@@ -311,6 +333,29 @@ html[data-lang="ar"] body{font-size:17.5px;line-height:1.85}
         <a class="btn" href="https://arxiv.org/abs/2605.19714" target="_blank" rel="noopener"><span data-l="en">Read the paper on arXiv</span><span data-l="ar">اقرأ الورقة على arXiv</span></a>
       </div>
     </article>
+    <div class="lab fsa" id="paper-demo">
+      <h3><span data-l="en">Try the paper live</span><span data-l="ar">جرّبي الورقة مباشرة</span></h3>
+      <p class="hint"><span data-l="en">Paste any Arabic financial news or tweet. It runs the paper's pipeline: cleaning, company linking with CAMeLBERT NER and a TASI lexicon, then five-class labeling by three LLMs (GPT-5, GPT-4o Mini, Gemini 2.5 Flash) with the ≥ 2/3 consensus rule.</span><span data-l="ar">الصق أي خبر مالي أو تغريدة بالعربي، ويطبّق عليها خطوات الورقة: تنظيف النص، وربط الشركات بنموذج CAMeLBERT وقاموس شركات تداول، ثم تصنيف خماسي بثلاثة نماذج لغوية (GPT-5 و GPT-4o Mini و Gemini 2.5 Flash) مع قاعدة الإجماع ≥ 2/3.</span></p>
+      <div class="samples" id="fs-samples">
+        <button class="chip-btn" type="button" data-t="أعلنت أرامكو السعودية عن ارتفاع صافي أرباحها في الربع الثالث بنسبة 15% مدعومة بزيادة الإنتاج وتحسن أسعار النفط"><span data-l="en">Earnings news</span><span data-l="ar">خبر أرباح</span></button>
+        <button class="chip-btn" type="button" data-t="سهم الراجحي يمر بتصحيح فني بعد موجة الصعود الأخيرة"><span data-l="en">"Technical correction"</span><span data-l="ar">تصحيح فني</span></button>
+        <button class="chip-btn" type="button" data-t="سهم المراعي مرتاح اليوم والسيولة داخله بقوة"><span data-l="en">Gulf dialect</span><span data-l="ar">لهجة خليجية</span></button>
+        <button class="chip-btn" type="button" data-t="ممتاز، خسارة جديدة لسهم الكهرباء!"><span data-l="en">Sarcasm</span><span data-l="ar">سخرية</span></button>
+      </div>
+      <textarea id="fs-src" rows="3" dir="rtl" lang="ar" placeholder="مثال: ارتفعت أرباح مصرف الراجحي في الربع الأخير..."></textarea>
+      <div class="row">
+        <button class="btn primary" type="button" id="fs-go" data-goatcounter-click="paper-demo-run"><span data-l="en">Analyze sentiment</span><span data-l="ar">حلّل المشاعر</span></button>
+        <span class="status" id="fs-status"></span>
+      </div>
+      <div class="fs-out" id="fs-out">
+        <div class="fs-label"><b id="fs-lab"></b><span id="fs-en" dir="ltr"></span><span id="fs-agree"></span></div>
+        <div class="fs-grid">
+          <div class="fs-card"><h4><span data-l="en">Model votes</span><span data-l="ar">تصويت النماذج</span></h4><ul id="fs-votes"></ul></div>
+          <div class="fs-card"><h4><span data-l="en">Companies found</span><span data-l="ar">الشركات المكتشفة</span></h4><ul id="fs-ents"></ul></div>
+        </div>
+      </div>
+      <p class="foot"><span data-l="en">Runs on my <a href="https://huggingface.co/spaces/joudalbaiti/ai-lab" target="_blank" rel="noopener">AI Lab</a> server, which may take up to a minute to wake up. GPT-4 Turbo, one of the paper's three labelers, has been retired, so GPT-5, the paper's best model, takes its seat. <a href="https://github.com/joudalbaiti/joudalbaiti.github.io/tree/main/demos/arabic-financial-sentiment" target="_blank" rel="noopener">Source code</a>. Research demo, not investment advice.</span><span data-l="ar">يعمل على خادم <a href="https://huggingface.co/spaces/joudalbaiti/ai-lab" target="_blank" rel="noopener">AI Lab</a> وقد يحتاج دقيقة ليستيقظ أول مرة. نموذج GPT-4 Turbo المستخدم في الورقة توقف، فحلّ مكانه GPT-5 وهو أفضل نموذج في نتائج الورقة. <a href="https://github.com/joudalbaiti/joudalbaiti.github.io/tree/main/demos/arabic-financial-sentiment" target="_blank" rel="noopener">الكود المصدري</a>. لأغراض بحثية وليس توصية استثمارية.</span></p>
+    </div>
   </div>
 </section>
 
@@ -737,6 +782,57 @@ html[data-lang="ar"] body{font-size:17.5px;line-height:1.85}
   root.setAttribute('data-lang',start);root.lang=start;root.dir=start==='ar'?'rtl':'ltr';
   if(start==='ar')document.title='جود البيتي · مهندسة ذكاء اصطناعي';
   render(!reduce);
+})();
+</script>
+
+<script>
+(function(){
+  const API = 'https://joudalbaiti-ai-lab.hf.space/gradio_api/call/sentiment_json';
+  const COLORS = {"إيجابي جداً":"#4ADE80","إيجابي":"#86EFAC","حيادي":"#A9A1C4","سلبي":"#F87171","سلبي جداً":"#EF4444"};
+  const $ = id => document.getElementById(id);
+  const ar = () => document.documentElement.getAttribute('data-lang') === 'ar';
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const status = (en, a) => { $('fs-status').textContent = ar() ? a : en; };
+  document.querySelectorAll('#fs-samples .chip-btn').forEach(b => b.addEventListener('click', () => {
+    $('fs-src').value = b.dataset.t; $('fs-go').click();
+  }));
+  async function call(text){
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const r1 = await fetch(API, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({data:[text]})});
+        if (!r1.ok) throw new Error('HTTP ' + r1.status);
+        const {event_id} = await r1.json();
+        const sse = await (await fetch(API + '/' + event_id)).text();
+        const m = sse.match(/event: complete\s*\ndata: (.*)/);
+        if (m) return JSON.parse(JSON.parse(m[1])[0]);
+      } catch (e) { console.warn('paper demo attempt failed', e); }
+      status('Waking up the server…', 'جاري تشغيل الخادم…');
+      await new Promise(r => setTimeout(r, 5000));
+    }
+    return null;
+  }
+  $('fs-go').addEventListener('click', async () => {
+    const text = $('fs-src').value.trim();
+    if (!text) { status('Type a financial text first.', 'اكتب نصاً مالياً أولاً.'); return; }
+    $('fs-go').disabled = true; status('Analyzing with three models…', 'جاري التحليل بثلاثة نماذج…');
+    const r = await call(text);
+    $('fs-go').disabled = false;
+    if (!r) { status('The server did not answer. Try again in a few seconds.', 'لم يستجب الخادم، حاول مرة أخرى بعد ثوانٍ.'); return; }
+    if (r.error === 'cap') { status('Daily demo limit reached, try tomorrow.', 'وصل الديمو للحد اليومي، جرّب بكرة.'); return; }
+    if (!r.label) { status('The models could not classify this text.', 'تعذّر التصنيف لهذا النص.'); return; }
+    status('', '');
+    $('fs-lab').textContent = r.label; $('fs-lab').style.color = COLORS[r.label] || 'inherit';
+    $('fs-en').textContent = r.label_en;
+    const agree = r.agree === r.total ? (ar() ? `إجماع كامل ${r.agree}/${r.total}` : `Full agreement ${r.agree}/${r.total}`)
+               : r.agree >= 2 ? (ar() ? `اتفاق ${r.agree}/${r.total} · ثقة عالية` : `${r.agree}/${r.total} agree · high confidence`)
+               : (ar() ? 'لا يوجد اتفاق · حالة حدّية' : 'No agreement · borderline case');
+    $('fs-agree').textContent = agree;
+    $('fs-votes').innerHTML = r.votes.map(v => `<li><span dir="ltr">${esc(v.model)}</span><span class="ar" style="color:${COLORS[v.label]||'var(--muted)'}">${esc(v.label || '–')}</span></li>`).join('');
+    $('fs-ents').innerHTML = r.entities.length
+      ? r.entities.map(e => `<li><span class="ar">${esc(e.name)}</span><span dir="ltr">${esc(e.ticker)}</span></li>`).join('')
+      : `<li><span>${ar() ? 'لم يتم التعرف على شركة مدرجة' : 'No listed company detected'}</span></li>`;
+    $('fs-out').classList.add('on');
+  });
 })();
 </script>
 <script data-goatcounter="https://joudalbaiti.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

@@ -7,8 +7,9 @@ Pipeline (Section 3 of the paper):
   1. Arabic text cleaning (noise removal, letter-variant unification)
   2. Entity linking: CAMeLBERT NER + curated company alias lexicon, fuzzy match >= 0.80
   3. Length routing: texts over 100 words are summarized first (Appendix B.1 prompt)
-  4. Five-class sentiment labeling by three LLMs (GPT-4 Turbo, GPT-4o Mini,
-     Gemini 2.5 Flash), temperature 0, Appendix B.2 prompt.
+  4. Five-class sentiment labeling by three LLMs (GPT-4o Mini and Gemini 2.5 Flash
+     from the paper's consensus set, plus GPT-5, the paper's best model, in place of the
+     retired GPT-4 Turbo), temperature 0, Appendix B.2 prompt.
      Summarization uses GPT-4o Mini at temperature 0.1, the configuration given in Appendix B.1.
   5. Multi-model consensus: a label is high-confidence when >= 2/3 models agree
 """
@@ -204,8 +205,10 @@ def parse_label(raw: str):
 # ------------------------------------------------------------------ model clients
 # The three labeling models from the paper. On this Space they are reached through
 # OpenRouter (one key); direct OpenAI / Gemini keys work too.
+# GPT-4 Turbo (one of the paper's three labelers) has since been retired by OpenAI,
+# so its seat goes to GPT-5, the best model in the paper's benchmark (Macro-F1 0.829).
 MODELS = {
-    "GPT-4 Turbo": ("openai/gpt-4-turbo", "openai", "gpt-4-turbo"),
+    "GPT-5": ("openai/gpt-5", "openai", "gpt-5"),
     "GPT-4o Mini": ("openai/gpt-4o-mini", "openai", "gpt-4o-mini"),
     "Gemini 2.5 Flash": ("google/gemini-2.5-flash", "gemini", "gemini-2.5-flash"),
 }
@@ -226,9 +229,18 @@ def llm(name, system, user, max_tokens=50, temperature=0.0):
         from openai import OpenAI
         client = OpenAI(api_key=os.environ["OPENROUTER_API_KEY"],
                         base_url="https://openrouter.ai/api/v1")
+        if name == "GPT-5":
+            r = client.chat.completions.create(model=router_id, messages=msgs, max_tokens=400,
+                                               extra_body={"reasoning": {"effort": "minimal"}})
+            return (r.choices[0].message.content or "").strip()
         extra = {"reasoning": {"enabled": False}} if provider == "gemini" else {}
         r = client.chat.completions.create(model=router_id, messages=msgs, temperature=temperature,
                                            max_tokens=max_tokens, extra_body=extra or None)
+        return (r.choices[0].message.content or "").strip()
+    if name == "GPT-5":
+        from openai import OpenAI
+        r = OpenAI(api_key=os.environ["OPENAI_API_KEY"]).chat.completions.create(
+            model=direct_id, messages=msgs, max_completion_tokens=400, reasoning_effort="minimal")
         return (r.choices[0].message.content or "").strip()
     if provider == "openai":
         from openai import OpenAI
@@ -393,7 +405,7 @@ HEADER = f"""
 <p style="margin:0">ديمو حي لمنهجية ورقتي المنشورة
 <a href="{PAPER_URL}" target="_blank" dir="ltr">LLM-Based Financial Sentiment Analysis in Arabic: Evidence from Saudi Markets</a>
 — OSACT7 @ LREC 2026</p>
-<p class="muted" style="margin-top:6px">تنظيف النص ← ربط الشركات (CAMeLBERT NER + قاموس الشركات) ← تلخيص النصوص الطويلة ← تصنيف خماسي بإجماع ثلاثة نماذج لغوية</p>
+<p class="muted" style="margin-top:6px">تنظيف النص ← ربط الشركات (CAMeLBERT NER + قاموس الشركات) ← تلخيص النصوص الطويلة ← تصنيف خماسي بإجماع ثلاثة نماذج لغوية (GPT-5، GPT-4o Mini، Gemini 2.5 Flash)</p>
 </div>
 """
 
