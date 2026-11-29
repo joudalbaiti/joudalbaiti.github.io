@@ -186,6 +186,7 @@ def _ensure_loaded():
         _state["phrases"] = sorted({clean_text(t) for t in _state["text"] if len(clean_text(t).split()) > 1},
                                    key=len, reverse=True)
         _state["video_ids"] = _list_drive_folder(VIDEO_FOLDER_ID)
+        _state["has_video"] = np.array([v in _state["video_ids"] for v in _state["video"]])
         _state["ready"] = True
 
 
@@ -242,7 +243,8 @@ def translate(text):
     for token in tokens:
         e = embed(token)
         cluster = int(np.argmax(lstm_predict(e[None, :, :])))
-        idx = np.where(_state["cluster"] == cluster)[0]
+        # only entries whose sign video is available (the Drive set is a subset of the dataset)
+        idx = np.where((_state["cluster"] == cluster) & _state["has_video"])[0]
         if len(idx):
             q = e[0] / np.linalg.norm(e[0])
             best = idx[int(np.argmax(_state["emb_norm"][idx] @ q))]
