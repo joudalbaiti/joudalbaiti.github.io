@@ -113,6 +113,19 @@ html[data-lang="ar"] .role{max-width:20ch;line-height:1.45}
 .tok .pre{color:var(--teal);font-weight:500;padding-inline-end:5px;margin-inline-end:5px;border-inline-end:1px solid rgba(167,139,250,.5)}
 .lab .foot{margin:14px 0 0;font-size:13px;color:var(--muted)}
 
+/* cleaning lab -> model bridge */
+.bridge{margin-top:4px;border-top:1px dashed var(--line);padding-top:14px}
+.bridge-row{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center}
+@media (max-width:600px){.bridge-row{grid-template-columns:28px 1fr}.bridge-row .btn{grid-column:1/-1;justify-content:center}}
+.bridge .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;background:var(--teal);color:var(--night)}
+.bridge-txt{font-size:14.5px;color:var(--muted)}
+.bridge-txt b{display:block;color:var(--text);font-weight:500;font-size:15px}
+.bridge-out{margin:12px 0 0 40px;font-size:15px;color:var(--muted)}
+html[dir="rtl"] .bridge-out{margin:12px 40px 0 0}
+.bridge-out .res{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.bridge-out .res b{font-family:"Readex Pro",sans-serif;font-size:24px;font-weight:600}
+.bridge-out a{color:var(--teal)}
+
 /* live paper demo */
 .fsa{margin-top:20px}
 .fsa h3{font-size:19px;font-weight:500;margin:0 0 6px}
@@ -297,6 +310,15 @@ html[data-lang="ar"] body{font-size:17.5px;line-height:1.85}
       <label for="src" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Arabic text</label>
       <textarea id="src" rows="2" lang="ar" spellcheck="false"></textarea>
       <ol class="stages" id="stages" aria-live="polite"></ol>
+      <div class="bridge" id="bridge">
+        <div class="bridge-row">
+          <span class="n">7</span>
+          <div class="bridge-txt"><b><span data-l="en">Now send it to the model</span><span data-l="ar">الحين أرسله للنموذج</span></b>
+            <span data-l="en">The cleaned text goes into the sentiment pipeline from my LREC 2026 paper.</span><span data-l="ar">النص بعد التنظيف يدخل خط تحليل المشاعر من ورقتي في LREC 2026.</span></div>
+          <button class="btn primary" type="button" id="bridge-go" data-goatcounter-click="hero-sentiment-run"><span data-l="en">Analyze sentiment</span><span data-l="ar">حلّل المشاعر</span></button>
+        </div>
+        <div class="bridge-out" id="bridge-out" aria-live="polite"></div>
+      </div>
       <p class="foot">
         <span data-l="en">Light prefix splitting shown in purple. For sentiment work, emojis are often mapped to words instead of dropped. Real systems go further with morphological analysis and subword tokenizers.</span>
         <span data-l="ar">السوابق المفصولة باللون البنفسجي. وفي تحليل المشاعر يُحوَّل الإيموجي غالباً إلى كلمات بدل حذفه. الأنظمة الفعلية تتعمق أكثر بالتحليل الصرفي ومقطِّعات الوحدات الجزئية.</span>
@@ -683,8 +705,8 @@ html[data-lang="ar"] body{font-size:17.5px;line-height:1.85}
   /* ---------- Arabic pipeline ---------- */
   var SAMPLES=[
     'ارتفعَ سهمُ أرامكو بعدَ إعلانِ النتائجِ الفصليّةِ',
-    'الجوّ في جـــدة اليوووم رااائع والبحر هادئ 😍',
-    'هل تستطيعُ الآلةُ أن تفهمَ لهجتَنا؟'
+    'سهم الراجحــي طاااير اليوووم والسيولة قوية 🚀🔥',
+    'هل سيستمرُّ هبوطُ سهمِ سابك بعدَ تراجعِ الأرباحِ؟'
   ];
   var T={
     en:{s:['Original text','Remove diacritics','Normalize letters','Clean elongation','Remove emojis','Split into tokens'],
@@ -765,7 +787,7 @@ html[data-lang="ar"] body{font-size:17.5px;line-height:1.85}
       items.forEach(function(el,i){setTimeout(function(){el.classList.add('show')},250+i*380)});
     }
   }
-  var btns=document.querySelectorAll('.chip-btn');
+  var btns=document.querySelectorAll('.chip-btn[data-s]');
   btns.forEach(function(b){
     b.addEventListener('click',function(){
       btns.forEach(function(x){x.setAttribute('aria-pressed','false')});
@@ -811,28 +833,55 @@ html[data-lang="ar"] body{font-size:17.5px;line-height:1.85}
     }
     return null;
   }
-  $('fs-go').addEventListener('click', async () => {
-    const text = $('fs-src').value.trim();
-    if (!text) { status('Type a financial text first.', 'اكتب نصاً مالياً أولاً.'); return; }
-    $('fs-go').disabled = true; status('Analyzing with three models…', 'جاري التحليل بثلاثة نماذج…');
-    const r = await call(text);
-    $('fs-go').disabled = false;
-    if (!r) { status('The server did not answer. Try again in a few seconds.', 'لم يستجب الخادم، حاول مرة أخرى بعد ثوانٍ.'); return; }
-    if (r.error === 'cap') { status('Daily demo limit reached, try tomorrow.', 'وصل الديمو للحد اليومي، جرّب بكرة.'); return; }
-    if (!r.label) { status('The models could not classify this text.', 'تعذّر التصنيف لهذا النص.'); return; }
-    status('', '');
+  function agreeText(r){
+    return r.agree === r.total ? (ar() ? `إجماع كامل ${r.agree}/${r.total}` : `Full agreement ${r.agree}/${r.total}`)
+         : r.agree >= 2 ? (ar() ? `اتفاق ${r.agree}/${r.total} · ثقة عالية` : `${r.agree}/${r.total} agree · high confidence`)
+         : (ar() ? 'لا يوجد اتفاق · حالة حدّية' : 'No agreement · borderline case');
+  }
+  function show(r){
     $('fs-lab').textContent = r.label; $('fs-lab').style.color = COLORS[r.label] || 'inherit';
     $('fs-en').textContent = r.label_en;
-    const agree = r.agree === r.total ? (ar() ? `إجماع كامل ${r.agree}/${r.total}` : `Full agreement ${r.agree}/${r.total}`)
-               : r.agree >= 2 ? (ar() ? `اتفاق ${r.agree}/${r.total} · ثقة عالية` : `${r.agree}/${r.total} agree · high confidence`)
-               : (ar() ? 'لا يوجد اتفاق · حالة حدّية' : 'No agreement · borderline case');
-    $('fs-agree').textContent = agree;
+    $('fs-agree').textContent = agreeText(r);
     $('fs-votes').innerHTML = r.votes.map(v => `<li><span dir="ltr">${esc(v.model)}</span><span class="ar" style="color:${COLORS[v.label]||'var(--muted)'}">${esc(v.label || '–')}</span></li>`).join('');
     $('fs-ents').innerHTML = r.entities.length
       ? r.entities.map(e => `<li><span class="ar">${esc(e.name)}</span><span dir="ltr">${esc(e.ticker)}</span></li>`).join('')
       : `<li><span>${ar() ? 'لم يتم التعرف على شركة مدرجة' : 'No listed company detected'}</span></li>`;
     $('fs-out').classList.add('on');
+  }
+  async function analyze(text, say){
+    const r = await call(text);
+    if (!r) { say('The server did not answer. Try again in a few seconds.', 'لم يستجب الخادم، حاول مرة أخرى بعد ثوانٍ.'); return null; }
+    if (r.error === 'cap') { say('Daily demo limit reached, try tomorrow.', 'وصل الديمو للحد اليومي، جرّب بكرة.'); return null; }
+    if (!r.label) { say('The models could not classify this text.', 'تعذّر التصنيف لهذا النص.'); return null; }
+    return r;
+  }
+  $('fs-go').addEventListener('click', async () => {
+    const text = $('fs-src').value.trim();
+    if (!text) { status('Type a financial text first.', 'اكتب نصاً مالياً أولاً.'); return; }
+    $('fs-go').disabled = true; status('Analyzing with three models…', 'جاري التحليل بثلاثة نماذج…');
+    const r = await analyze(text, status);
+    $('fs-go').disabled = false;
+    if (r) { status('', ''); show(r); }
   });
+
+  // step 7 of the cleaning lab at the top of the page
+  const bOut = $('bridge-out');
+  const bSay = (en, a) => { bOut.textContent = ar() ? a : en; };
+  $('bridge-go').addEventListener('click', async () => {
+    const text = $('src').value.trim();
+    if (!text) { bSay('Type some Arabic text first.', 'اكتب نصاً عربياً أولاً.'); return; }
+    $('bridge-go').disabled = true; bSay('Analyzing with three models…', 'جاري التحليل بثلاثة نماذج…');
+    const r = await analyze(text, bSay);
+    $('bridge-go').disabled = false;
+    if (!r) return;
+    const co = r.entities.length ? (ar() ? ' · الشركة: ' : ' · Company: ') + esc(r.entities[0].name) + ' (' + esc(r.entities[0].ticker) + ')' : '';
+    bOut.innerHTML = `<div class="res"><b style="color:${COLORS[r.label]}">${esc(r.label)}</b><span dir="ltr">${esc(r.label_en)}</span><span>${esc(agreeText(r))}${co}</span></div>`
+      + `<a href="#paper-demo" id="bridge-more">${ar() ? 'شوف تصويت النماذج وتفاصيل الورقة ↓' : 'See each model\'s vote and the paper behind it ↓'}</a>`;
+    $('fs-src').value = text; show(r);
+  });
+  $('src').addEventListener('input', () => { bOut.textContent = ''; });
+  document.querySelectorAll('.chip-btn[data-s]').forEach(b => b.addEventListener('click', () => { bOut.textContent = ''; }));
+  document.querySelectorAll('[data-lang-toggle], .lang, #lang').forEach(b => b.addEventListener('click', () => { bOut.textContent = ''; }));
 })();
 </script>
 <script data-goatcounter="https://joudalbaiti.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
