@@ -81,6 +81,28 @@ html[data-lang="ar"] .role{max-width:20ch;line-height:1.45}
 .btn.primary:hover{background:#C4B5FD;border-color:#C4B5FD;box-shadow:0 0 22px rgba(167,139,250,.45)}
 .btn svg{width:17px;height:17px}
 
+/* hero: what I build */
+.eyebrow{display:inline-block;margin:0 0 18px;font-size:14px;font-weight:500;letter-spacing:.04em;color:var(--saffron);
+  background:var(--saffron-soft);border-radius:999px;padding:5px 14px}
+.build{background:var(--deep);border:1px solid var(--line);border-radius:var(--radius-l);padding:26px}
+@media (max-width:600px){.build{padding:18px}}
+.build h2{font-size:19px;font-weight:500;margin:0 0 16px}
+.pillars{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pillar{display:block;text-decoration:none;padding:16px 18px;border-radius:12px;background:var(--night);border:1px solid var(--line);transition:border-color .15s}
+.pillar:hover{border-color:var(--teal)}
+.pillar b{display:block;font-size:17px;font-weight:500;color:var(--text)}
+.pillar span.p{display:block;color:var(--muted);font-size:14.5px;margin-top:4px}
+.pillar .go{display:inline-block;margin-top:8px;font-size:13.5px;font-weight:500;color:var(--teal)}
+.proof{display:flex;flex-wrap:wrap;gap:22px;margin:20px 0 0;padding:16px 0 0;list-style:none;border-top:1px dashed var(--line)}
+.proof li{font-size:13.5px;color:var(--muted)}
+.proof b{display:block;font-size:20px;font-weight:600;color:var(--text)}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.course{padding:18px 20px;border-radius:12px;background:var(--deep);border:1px solid var(--line)}
+.course b{display:block;font-weight:500}
+.course>span:not(.tag){display:block;color:var(--muted);font-size:14.5px;margin-top:4px}
+.course .tag{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:500;color:var(--teal);background:var(--teal-soft);border-radius:999px;padding:2px 10px}
+.course .tag.now{color:var(--saffron);background:var(--saffron-soft)}
+
 /* pipeline */
 .lab{background:var(--deep);border:1px solid var(--line);border-radius:var(--radius-l);padding:24px}
 @media (max-width:600px){.lab{padding:18px}}
@@ -259,11 +281,12 @@ html[data-lang="ar"] body{font-size:17.5px;line-height:1.85}
   <div class="wrap">
     <a class="brand" href="#hero"><span data-l="en"><b>Joud</b> Albaiti</span><span data-l="ar"><b>جود</b> البيتي</span></a>
     <nav class="nav" aria-label="Sections">
+      <a href="#work"><span data-l="en">Projects</span><span data-l="ar">المشاريع</span></a>
       <a href="#research"><span data-l="en">Research</span><span data-l="ar">البحث</span></a>
-      <a href="#work"><span data-l="en">Work</span><span data-l="ar">المشاريع</span></a>
+      <a href="#experience"><span data-l="en">Experience</span><span data-l="ar">الخبرات</span></a>
       <a href="#data"><span data-l="en">Data</span><span data-l="ar">البيانات</span></a>
       <a href="#cases"><span data-l="en">Case studies</span><span data-l="ar">دراسات حالة</span></a>
-      <a href="#experience"><span data-l="en">Experience</span><span data-l="ar">الخبرات</span></a>
+      <a href="#courses"><span data-l="en">Courses</span><span data-l="ar">الدورات</span></a>
       <a href="#contact"><span data-l="en">Contact</span><span data-l="ar">تواصل</span></a>
     </nav>
     <button class="lang" id="langBtn" type="button"><span data-l="en" lang="ar">العربية</span><span data-l="ar" lang="en">English</span></button>
@@ -274,18 +297,19 @@ html[data-lang="ar"] body{font-size:17.5px;line-height:1.85}
 <section class="hero" id="hero">
   <div class="wrap">
     <div>
+      <p class="eyebrow"><span data-l="en">AI Engineer · Jeddah, Saudi Arabia</span><span data-l="ar">مهندسة ذكاء اصطناعي · جدة، السعودية</span></p>
       <p class="name-ar" lang="ar">جود البيتي</p>
       <h1 class="name-en" lang="en" dir="ltr">Joud Albaiti</h1>
       <p class="role">
-        <span data-l="en">AI engineer building language systems that understand Arabic.</span>
-        <span data-l="ar">مهندسة ذكاء اصطناعي أبني أنظمة لغوية تفهم العربية.</span>
+        <span data-l="en">AI engineer. I build LLM agents, Arabic NLP models and computer vision systems.</span>
+        <span data-l="ar">مهندسة ذكاء اصطناعي. أبني وكلاء النماذج اللغوية، ونماذج معالجة اللغة العربية، وأنظمة الرؤية الحاسوبية.</span>
       </p>
       <p class="lede">
-        <span data-l="en">I build Arabic NLP and LLM systems for Saudi and GCC markets, from peer-reviewed research to production on Google Cloud, and I turn raw data into clear decisions with SQL and Power BI. Saudi national, based in Jeddah.</span>
-        <span data-l="ar">أطوّر أنظمة معالجة اللغة العربية والنماذج اللغوية الكبيرة لأسواق السعودية والخليج، من البحث المحكَّم إلى التشغيل الفعلي على Google Cloud، وأحوّل البيانات الخام إلى قرارات واضحة باستخدام SQL و Power BI. سعودية الجنسية، مقيمة في جدة.</span>
+        <span data-l="en">I take AI from idea to a working product: multi-agent research systems, an Arabic financial sentiment model published at LREC 2026, and computer vision apps used live at a world final. Every project below runs live. Saudi national, based in Jeddah.</span>
+        <span data-l="ar">أنقل الذكاء الاصطناعي من فكرة إلى منتج يعمل: أنظمة بحث متعددة الوكلاء، ونموذج لتحليل المشاعر المالية بالعربية منشور في LREC 2026، وتطبيقات رؤية حاسوبية استُخدمت مباشرة في نهائيات عالمية. كل مشروع هنا يمكنك تجربته مباشرة. سعودية الجنسية، مقيمة في جدة.</span>
       </p>
       <div class="ctas">
-        <a class="btn primary" href="#work"><span data-l="en">See my work</span><span data-l="ar">شاهد مشاريعي</span></a>
+        <a class="btn primary" href="#work"><span data-l="en">See my AI projects</span><span data-l="ar">شاهد مشاريعي</span></a>
         <a class="btn" href="https://github.com/joudalbaiti" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
           GitHub</a>
@@ -296,97 +320,37 @@ html[data-lang="ar"] body{font-size:17.5px;line-height:1.85}
       </div>
     </div>
 
-    <div class="lab" aria-labelledby="labTitle">
-      <h2 id="labTitle"><span data-l="en">Watch Arabic text get ready for a model</span><span data-l="ar">شاهد النص العربي وهو يُجهَّز للنموذج</span></h2>
-      <p class="hint">
-        <span data-l="en">The same cleaning steps I run before Arabic text reaches a model, running live in your browser. Pick a sample or type your own.</span>
-        <span data-l="ar">نفس خطوات التنظيف التي أطبّقها قبل أن يصل النص العربي إلى النموذج، تعمل الآن مباشرة في متصفحك. اختر مثالًا أو اكتب نصك.</span>
-      </p>
-      <div class="samples" role="group" aria-label="Samples">
-        <button type="button" class="chip-btn" data-s="0" aria-pressed="true"><span data-l="en">Market headline</span><span data-l="ar">خبر سوق</span></button>
-        <button type="button" class="chip-btn" data-s="1" aria-pressed="false"><span data-l="en">Social post</span><span data-l="ar">تغريدة</span></button>
-        <button type="button" class="chip-btn" data-s="2" aria-pressed="false"><span data-l="en">A question</span><span data-l="ar">سؤال</span></button>
-      </div>
-      <label for="src" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Arabic text</label>
-      <textarea id="src" rows="2" lang="ar" spellcheck="false"></textarea>
-      <ol class="stages" id="stages" aria-live="polite"></ol>
-      <div class="bridge" id="bridge">
-        <div class="bridge-row">
-          <span class="n">7</span>
-          <div class="bridge-txt"><b><span data-l="en">Now send it to the model</span><span data-l="ar">الحين أرسله للنموذج</span></b>
-            <span data-l="en">The cleaned text goes into the sentiment pipeline from my LREC 2026 paper.</span><span data-l="ar">النص بعد التنظيف يدخل خط تحليل المشاعر من ورقتي في LREC 2026.</span></div>
-          <button class="btn primary" type="button" id="bridge-go" data-goatcounter-click="hero-sentiment-run"><span data-l="en">Analyze sentiment</span><span data-l="ar">حلّل المشاعر</span></button>
-        </div>
-        <div class="bridge-out" id="bridge-out" aria-live="polite"></div>
-      </div>
-      <p class="foot">
-        <span data-l="en">Light prefix splitting shown in purple. For sentiment work, emojis are often mapped to words instead of dropped. Real systems go further with morphological analysis and subword tokenizers.</span>
-        <span data-l="ar">السوابق المفصولة باللون البنفسجي. وفي تحليل المشاعر يُحوَّل الإيموجي غالباً إلى كلمات بدل حذفه. الأنظمة الفعلية تتعمق أكثر بالتحليل الصرفي ومقطِّعات الوحدات الجزئية.</span>
-      </p>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="research">
-  <div class="wrap">
-    <h2 class="sec"><span data-l="en">Peer-reviewed research</span><span data-l="ar">بحث علمي محكَّم</span></h2>
-    <p class="intro">
-      <span data-l="en">Published at LREC 2026, one of the main venues for language resources and Arabic NLP.</span>
-      <span data-l="ar">منشور في مؤتمر LREC 2026، أحد أبرز المؤتمرات في الموارد اللغوية ومعالجة اللغة العربية.</span>
-    </p>
-    <article class="paper">
-      <div class="venue">
-        <strong>LREC 2026</strong>
-        <span data-l="en">OSACT7 workshop, Palma de Mallorca, May 2026</span>
-        <span data-l="ar">ورشة OSACT7، بالما دي مايوركا، مايو 2026</span>
-      </div>
-      <div>
-        <h3 lang="en" dir="ltr">LLM-Based Financial Sentiment Analysis in Arabic: Evidence from Saudi Markets</h3>
-        <p class="authors" lang="en" dir="ltr">Mona H. Albaqawi, Eman M. Albalkhi, <b>Joud A. Albaiti</b>, Enrico Lopedoto</p>
-        <p class="sum">
-          <span data-l="en">A framework for large-scale Arabic financial sentiment analysis of the Saudi market. It combines official financial news with social media to capture both institutional and retail investor sentiment, links company mentions to canonical identifiers with transformer-based NER and a curated lexicon, and studies sentiment against Saudi Exchange stock behavior.</span>
-          <span data-l="ar">إطار عمل لتحليل المشاعر المالية العربية على نطاق واسع في السوق السعودي. يجمع بين الأخبار المالية الرسمية ووسائل التواصل الاجتماعي لرصد مشاعر المؤسسات والأفراد، ويربط ذكر الشركات بمعرّفاتها عبر نماذج التعرّف على الكيانات ومعجم مُعدّ بعناية، ويدرس علاقة المشاعر بحركة الأسهم في السوق المالية السعودية.</span>
-        </p>
-        <ul class="facts">
-          <li><b>84K</b><span data-l="en">labeled samples</span><span data-l="ar">عينة مصنّفة</span></li>
-          <li><b>5</b><span data-l="en">sentiment classes</span><span data-l="ar">فئات للمشاعر</span></li>
-          <li><b>2</b><span data-l="en">sources: news and social</span><span data-l="ar">مصدران: أخبار وتواصل اجتماعي</span></li>
-        </ul>
-        <a class="btn" href="https://arxiv.org/abs/2605.19714" target="_blank" rel="noopener"><span data-l="en">Read the paper on arXiv</span><span data-l="ar">اقرأ الورقة على arXiv</span></a>
-      </div>
-    </article>
-    <div class="lab fsa" id="paper-demo">
-      <h3><span data-l="en">Try the paper live</span><span data-l="ar">جرّب الورقة مباشرة</span></h3>
-      <p class="hint"><span data-l="en">Paste any Arabic financial news or tweet. It runs the paper's pipeline: cleaning, company linking with CAMeLBERT NER and a TASI lexicon, then five-class labeling by three LLMs (GPT-5, GPT-4o Mini, Gemini 2.5 Flash) with the ≥ 2/3 consensus rule.</span><span data-l="ar">الصق أي خبر مالي أو تغريدة بالعربي، ويطبّق عليها خطوات الورقة: تنظيف النص، وربط الشركات بنموذج CAMeLBERT وقاموس شركات تداول، ثم تصنيف خماسي بثلاثة نماذج لغوية (GPT-5 و GPT-4o Mini و Gemini 2.5 Flash) مع قاعدة الإجماع ≥ 2/3.</span></p>
-      <div class="samples" id="fs-samples">
-        <button class="chip-btn" type="button" data-t="أعلنت أرامكو السعودية عن ارتفاع صافي أرباحها في الربع الثالث بنسبة 15% مدعومة بزيادة الإنتاج وتحسن أسعار النفط"><span data-l="en">Earnings news</span><span data-l="ar">خبر أرباح</span></button>
-        <button class="chip-btn" type="button" data-t="سهم الراجحي يمر بتصحيح فني بعد موجة الصعود الأخيرة"><span data-l="en">"Technical correction"</span><span data-l="ar">تصحيح فني</span></button>
-        <button class="chip-btn" type="button" data-t="سهم المراعي مرتاح اليوم والسيولة داخله بقوة"><span data-l="en">Gulf dialect</span><span data-l="ar">لهجة خليجية</span></button>
-        <button class="chip-btn" type="button" data-t="ممتاز، خسارة جديدة لسهم الكهرباء!"><span data-l="en">Sarcasm</span><span data-l="ar">سخرية</span></button>
-      </div>
-      <textarea id="fs-src" rows="3" dir="rtl" lang="ar" placeholder="مثال: ارتفعت أرباح مصرف الراجحي في الربع الأخير..."></textarea>
-      <div class="row">
-        <button class="btn primary" type="button" id="fs-go" data-goatcounter-click="paper-demo-run"><span data-l="en">Analyze sentiment</span><span data-l="ar">حلّل المشاعر</span></button>
-        <span class="status" id="fs-status"></span>
-      </div>
-      <div class="fs-out" id="fs-out">
-        <div class="fs-label"><b id="fs-lab"></b><span id="fs-en" dir="ltr"></span><span id="fs-agree"></span></div>
-        <div class="fs-grid">
-          <div class="fs-card"><h4><span data-l="en">Model votes</span><span data-l="ar">تصويت النماذج</span></h4><ul id="fs-votes"></ul></div>
-          <div class="fs-card"><h4><span data-l="en">Companies found</span><span data-l="ar">الشركات المكتشفة</span></h4><ul id="fs-ents"></ul></div>
-        </div>
-      </div>
-      <p class="foot"><span data-l="en">Runs on my <a href="https://huggingface.co/spaces/joudalbaiti/ai-lab" target="_blank" rel="noopener">AI Lab</a> server, which may take up to a minute to wake up. GPT-4 Turbo, one of the paper's three labelers, has been retired, so GPT-5, the paper's best model, takes its seat. <a href="https://github.com/joudalbaiti/joudalbaiti.github.io/tree/main/demos/arabic-financial-sentiment" target="_blank" rel="noopener">Source code</a>. Research demo, not investment advice.</span><span data-l="ar">يعمل على خادم <a href="https://huggingface.co/spaces/joudalbaiti/ai-lab" target="_blank" rel="noopener">AI Lab</a> وقد يحتاج دقيقة ليستيقظ أول مرة. نموذج GPT-4 Turbo المستخدم في الورقة توقف، فحلّ مكانه GPT-5 وهو أفضل نموذج في نتائج الورقة. <a href="https://github.com/joudalbaiti/joudalbaiti.github.io/tree/main/demos/arabic-financial-sentiment" target="_blank" rel="noopener">الكود المصدري</a>. لأغراض بحثية وليس توصية استثمارية.</span></p>
+    <div class="build" aria-labelledby="buildTitle">
+      <h2 id="buildTitle"><span data-l="en">What I build</span><span data-l="ar">ماذا أبني</span></h2>
+      <ul class="pillars">
+        <li><a class="pillar" href="#work">
+          <b><span data-l="en">AI agents and RAG</span><span data-l="ar">الوكلاء الذكيون و RAG</span></b>
+          <span class="p"><span data-l="en">Multi-agent systems that plan, research, fact-check and write, plus marketing agents that automate content work.</span><span data-l="ar">أنظمة متعددة الوكلاء تخطط وتبحث وتتحقق وتكتب، ووكلاء تسويق يؤتمتون صناعة المحتوى.</span></span>
+          <span class="go"><span data-l="en">RAGents · try it live →</span><span data-l="ar">RAGents · جرّبه مباشرة ←</span></span></a></li>
+        <li><a class="pillar" href="#research">
+          <b><span data-l="en">Arabic NLP and LLMs</span><span data-l="ar">معالجة اللغة العربية والنماذج اللغوية</span></b>
+          <span class="p"><span data-l="en">LLM pipelines that read Saudi market news, Gulf dialect and sarcasm. Peer-reviewed at LREC 2026.</span><span data-l="ar">خطوط نماذج لغوية تفهم أخبار السوق السعودي واللهجة الخليجية والسخرية. منشورة في LREC 2026.</span></span>
+          <span class="go"><span data-l="en">Paper demo · try it live →</span><span data-l="ar">عرض الورقة · جرّبه مباشرة ←</span></span></a></li>
+        <li><a class="pillar" href="#work">
+          <b><span data-l="en">Computer vision</span><span data-l="ar">الرؤية الحاسوبية</span></b>
+          <span class="p"><span data-l="en">Face matching, Arabic sign language and clinical motion scoring, all from a camera.</span><span data-l="ar">مطابقة الوجوه، ولغة الإشارة العربية، وتقييم الحركة السريري، كلها من الكاميرا.</span></span>
+          <span class="go"><span data-l="en">3 live demos →</span><span data-l="ar">3 عروض مباشرة ←</span></span></a></li>
+      </ul>
+      <ul class="proof">
+        <li><b>LREC 2026</b><span data-l="en">published author</span><span data-l="ar">ورقة محكّمة</span></li>
+        <li><b>6</b><span data-l="en">AI projects you can try</span><span data-l="ar">مشاريع ذكاء اصطناعي تجربها</span></li>
+        <li><b>92%</b><span data-l="en">Arabic sign model accuracy</span><span data-l="ar">دقة نموذج لغة الإشارة</span></li>
+      </ul>
     </div>
   </div>
 </section>
 
 <section class="block" id="work">
   <div class="wrap">
-    <h2 class="sec"><span data-l="en">Selected projects</span><span data-l="ar">مشاريع مختارة</span></h2>
+    <h2 class="sec"><span data-l="en">AI projects</span><span data-l="ar">مشاريع الذكاء الاصطناعي</span></h2>
     <p class="intro">
-      <span data-l="en">Open any project to see how it works. All code is on GitHub.</span>
-      <span data-l="ar">افتح أي مشروع لترى طريقة عمله. جميع الأكواد متاحة على GitHub.</span>
+      <span data-l="en">Agents, Arabic NLP and computer vision, built end to end and deployed. Open any project to see how it works, try it live, or read the code.</span>
+      <span data-l="ar">وكلاء ذكيون، ومعالجة اللغة العربية، ورؤية حاسوبية، مبنية من البداية للنهاية ومنشورة. افتح أي مشروع لترى طريقة عمله، أو جرّبه مباشرة، أو اقرأ الكود.</span>
     </p>
 
     <div class="projects">
@@ -524,12 +488,135 @@ html[data-lang="ar"] body{font-size:17.5px;line-height:1.85}
   </div>
 </section>
 
+<section class="block" id="research">
+  <div class="wrap">
+    <h2 class="sec"><span data-l="en">Peer-reviewed research</span><span data-l="ar">بحث علمي محكَّم</span></h2>
+    <p class="intro">
+      <span data-l="en">Published at LREC 2026, one of the main venues for language resources and Arabic NLP.</span>
+      <span data-l="ar">منشور في مؤتمر LREC 2026، أحد أبرز المؤتمرات في الموارد اللغوية ومعالجة اللغة العربية.</span>
+    </p>
+    <article class="paper">
+      <div class="venue">
+        <strong>LREC 2026</strong>
+        <span data-l="en">OSACT7 workshop, Palma de Mallorca, May 2026</span>
+        <span data-l="ar">ورشة OSACT7، بالما دي مايوركا، مايو 2026</span>
+      </div>
+      <div>
+        <h3 lang="en" dir="ltr">LLM-Based Financial Sentiment Analysis in Arabic: Evidence from Saudi Markets</h3>
+        <p class="authors" lang="en" dir="ltr">Mona H. Albaqawi, Eman M. Albalkhi, <b>Joud A. Albaiti</b>, Enrico Lopedoto</p>
+        <p class="sum">
+          <span data-l="en">A framework for large-scale Arabic financial sentiment analysis of the Saudi market. It combines official financial news with social media to capture both institutional and retail investor sentiment, links company mentions to canonical identifiers with transformer-based NER and a curated lexicon, and studies sentiment against Saudi Exchange stock behavior.</span>
+          <span data-l="ar">إطار عمل لتحليل المشاعر المالية العربية على نطاق واسع في السوق السعودي. يجمع بين الأخبار المالية الرسمية ووسائل التواصل الاجتماعي لرصد مشاعر المؤسسات والأفراد، ويربط ذكر الشركات بمعرّفاتها عبر نماذج التعرّف على الكيانات ومعجم مُعدّ بعناية، ويدرس علاقة المشاعر بحركة الأسهم في السوق المالية السعودية.</span>
+        </p>
+        <ul class="facts">
+          <li><b>84K</b><span data-l="en">labeled samples</span><span data-l="ar">عينة مصنّفة</span></li>
+          <li><b>5</b><span data-l="en">sentiment classes</span><span data-l="ar">فئات للمشاعر</span></li>
+          <li><b>2</b><span data-l="en">sources: news and social</span><span data-l="ar">مصدران: أخبار وتواصل اجتماعي</span></li>
+        </ul>
+        <a class="btn" href="https://arxiv.org/abs/2605.19714" target="_blank" rel="noopener"><span data-l="en">Read the paper on arXiv</span><span data-l="ar">اقرأ الورقة على arXiv</span></a>
+      </div>
+    </article>
+    <div class="lab fsa" id="paper-demo">
+      <h3><span data-l="en">Try the paper live</span><span data-l="ar">جرّب الورقة مباشرة</span></h3>
+      <p class="hint"><span data-l="en">Paste any Arabic financial news or tweet. It runs the paper's pipeline: cleaning, company linking with CAMeLBERT NER and a TASI lexicon, then five-class labeling by three LLMs (GPT-5, GPT-4o Mini, Gemini 2.5 Flash) with the ≥ 2/3 consensus rule.</span><span data-l="ar">الصق أي خبر مالي أو تغريدة بالعربي، ويطبّق عليها خطوات الورقة: تنظيف النص، وربط الشركات بنموذج CAMeLBERT وقاموس شركات تداول، ثم تصنيف خماسي بثلاثة نماذج لغوية (GPT-5 و GPT-4o Mini و Gemini 2.5 Flash) مع قاعدة الإجماع ≥ 2/3.</span></p>
+      <div class="samples" id="fs-samples">
+        <button class="chip-btn" type="button" data-t="أعلنت أرامكو السعودية عن ارتفاع صافي أرباحها في الربع الثالث بنسبة 15% مدعومة بزيادة الإنتاج وتحسن أسعار النفط"><span data-l="en">Earnings news</span><span data-l="ar">خبر أرباح</span></button>
+        <button class="chip-btn" type="button" data-t="سهم الراجحي يمر بتصحيح فني بعد موجة الصعود الأخيرة"><span data-l="en">"Technical correction"</span><span data-l="ar">تصحيح فني</span></button>
+        <button class="chip-btn" type="button" data-t="سهم المراعي مرتاح اليوم والسيولة داخله بقوة"><span data-l="en">Gulf dialect</span><span data-l="ar">لهجة خليجية</span></button>
+        <button class="chip-btn" type="button" data-t="ممتاز، خسارة جديدة لسهم الكهرباء!"><span data-l="en">Sarcasm</span><span data-l="ar">سخرية</span></button>
+      </div>
+      <textarea id="fs-src" rows="3" dir="rtl" lang="ar" placeholder="مثال: ارتفعت أرباح مصرف الراجحي في الربع الأخير..."></textarea>
+      <div class="row">
+        <button class="btn primary" type="button" id="fs-go" data-goatcounter-click="paper-demo-run"><span data-l="en">Analyze sentiment</span><span data-l="ar">حلّل المشاعر</span></button>
+        <span class="status" id="fs-status"></span>
+      </div>
+      <div class="fs-out" id="fs-out">
+        <div class="fs-label"><b id="fs-lab"></b><span id="fs-en" dir="ltr"></span><span id="fs-agree"></span></div>
+        <div class="fs-grid">
+          <div class="fs-card"><h4><span data-l="en">Model votes</span><span data-l="ar">تصويت النماذج</span></h4><ul id="fs-votes"></ul></div>
+          <div class="fs-card"><h4><span data-l="en">Companies found</span><span data-l="ar">الشركات المكتشفة</span></h4><ul id="fs-ents"></ul></div>
+        </div>
+      </div>
+      <p class="foot"><span data-l="en">Runs on my <a href="https://huggingface.co/spaces/joudalbaiti/ai-lab" target="_blank" rel="noopener">AI Lab</a> server, which may take up to a minute to wake up. GPT-4 Turbo, one of the paper's three labelers, has been retired, so GPT-5, the paper's best model, takes its seat. <a href="https://github.com/joudalbaiti/joudalbaiti.github.io/tree/main/demos/arabic-financial-sentiment" target="_blank" rel="noopener">Source code</a>. Research demo, not investment advice.</span><span data-l="ar">يعمل على خادم <a href="https://huggingface.co/spaces/joudalbaiti/ai-lab" target="_blank" rel="noopener">AI Lab</a> وقد يحتاج دقيقة ليستيقظ أول مرة. نموذج GPT-4 Turbo المستخدم في الورقة توقف، فحلّ مكانه GPT-5 وهو أفضل نموذج في نتائج الورقة. <a href="https://github.com/joudalbaiti/joudalbaiti.github.io/tree/main/demos/arabic-financial-sentiment" target="_blank" rel="noopener">الكود المصدري</a>. لأغراض بحثية وليس توصية استثمارية.</span></p>
+    </div>
+    <div class="lab fsa" id="text-prep" aria-labelledby="labTitle">
+      <h3 id="labTitle"><span data-l="en">Behind the model: how Arabic text is prepared</span><span data-l="ar">خلف النموذج: كيف يُجهَّز النص العربي</span></h3>
+      <p class="hint">
+        <span data-l="en">The same cleaning steps I run before Arabic text reaches a model, running live in your browser. Pick a sample or type your own.</span>
+        <span data-l="ar">نفس خطوات التنظيف التي أطبّقها قبل أن يصل النص العربي إلى النموذج، تعمل الآن مباشرة في متصفحك. اختر مثالًا أو اكتب نصك.</span>
+      </p>
+      <div class="samples" role="group" aria-label="Samples">
+        <button type="button" class="chip-btn" data-s="0" aria-pressed="true"><span data-l="en">Market headline</span><span data-l="ar">خبر سوق</span></button>
+        <button type="button" class="chip-btn" data-s="1" aria-pressed="false"><span data-l="en">Social post</span><span data-l="ar">تغريدة</span></button>
+        <button type="button" class="chip-btn" data-s="2" aria-pressed="false"><span data-l="en">A question</span><span data-l="ar">سؤال</span></button>
+      </div>
+      <label for="src" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Arabic text</label>
+      <textarea id="src" rows="2" lang="ar" spellcheck="false"></textarea>
+      <ol class="stages" id="stages" aria-live="polite"></ol>
+      <div class="bridge" id="bridge">
+        <div class="bridge-row">
+          <span class="n">7</span>
+          <div class="bridge-txt"><b><span data-l="en">Now send it to the model</span><span data-l="ar">الحين أرسله للنموذج</span></b>
+            <span data-l="en">The cleaned text goes into the sentiment pipeline from my LREC 2026 paper.</span><span data-l="ar">النص بعد التنظيف يدخل خط تحليل المشاعر من ورقتي في LREC 2026.</span></div>
+          <button class="btn primary" type="button" id="bridge-go" data-goatcounter-click="hero-sentiment-run"><span data-l="en">Analyze sentiment</span><span data-l="ar">حلّل المشاعر</span></button>
+        </div>
+        <div class="bridge-out" id="bridge-out" aria-live="polite"></div>
+      </div>
+      <p class="foot">
+        <span data-l="en">Light prefix splitting shown in purple. For sentiment work, emojis are often mapped to words instead of dropped. Real systems go further with morphological analysis and subword tokenizers.</span>
+        <span data-l="ar">السوابق المفصولة باللون البنفسجي. وفي تحليل المشاعر يُحوَّل الإيموجي غالباً إلى كلمات بدل حذفه. الأنظمة الفعلية تتعمق أكثر بالتحليل الصرفي ومقطِّعات الوحدات الجزئية.</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="experience">
+  <div class="wrap">
+    <h2 class="sec"><span data-l="en">Experience</span><span data-l="ar">الخبرات</span></h2>
+    <p class="intro"><span data-l="en">Production systems, research and automation.</span><span data-l="ar">أنظمة إنتاجية، وبحث علمي، وأتمتة.</span></p>
+    <ol class="timeline">
+      <li class="job">
+        <div class="when"><span data-l="en">Aug – Oct 2026</span><span data-l="ar">أغسطس – أكتوبر 2026</span></div>
+        <div>
+          <h3><span data-l="en">AI &amp; Automation Trainee</span><span data-l="ar">متدرّبة في الذكاء الاصطناعي والأتمتة</span></h3>
+          <p class="org">Grintafy</p>
+          <p class="d"><span data-l="en">Built Jessica, an AI marketing agent in n8n that plans content schedules and generates images and videos in the brand's identity for the marketing team.</span><span data-l="ar">بنيت «جيسيكا»، وكيل تسويق ذكي على n8n يُعدّ جداول المحتوى ويولّد الصور ومقاطع الفيديو بهوية العلامة التجارية لفريق التسويق.</span></p>
+        </div>
+      </li>
+      <li class="job">
+        <div class="when"><span data-l="en">Apr 2025 – May 2026</span><span data-l="ar">أبريل 2025 – مايو 2026</span></div>
+        <div>
+          <h3><span data-l="en">AI Researcher</span><span data-l="ar">باحثة في الذكاء الاصطناعي</span></h3>
+          <p class="org"><span data-l="en">Automated Trading for Information Technology, Riyadh (remote)</span><span data-l="ar">التداول الآلي لتقنية المعلومات، الرياض (عن بُعد)</span></p>
+          <p class="d"><span data-l="en">Built and ran the Thaqip financial data platform: Arabic sentiment pipelines, GCP infrastructure on GKE Autopilot, Cloud Run and Cloud SQL, PostgreSQL schema design, and integrations with FMP, Cbonds, Preqin, KAPSARC and GCC interbank rates.</span><span data-l="ar">بنيت وشغّلت منصة Thaqip للبيانات المالية: خطوط تحليل المشاعر العربية، والبنية السحابية على GKE Autopilot و Cloud Run و Cloud SQL، وتصميم قواعد بيانات PostgreSQL، وربط مصادر مثل FMP و Cbonds و Preqin و KAPSARC وأسعار الفائدة بين البنوك الخليجية.</span></p>
+        </div>
+      </li>
+      <li class="job">
+        <div class="when"><span data-l="en">Research internship</span><span data-l="ar">تدريب بحثي</span></div>
+        <div>
+          <h3><span data-l="en">Machine Learning Research Intern</span><span data-l="ar">متدرّبة بحثية في تعلّم الآلة</span></h3>
+          <p class="org"><span data-l="en">King Abdulaziz City for Science and Technology (KACST)</span><span data-l="ar">مدينة الملك عبدالعزيز للعلوم والتقنية</span></p>
+          <p class="d"><span data-l="en">Built a video-based system for early detection and severity scoring of Parkinson's disease, adding new neurological exams and comparing five regression models.</span><span data-l="ar">طوّرت نظامًا قائمًا على الفيديو للكشف المبكر عن مرض باركنسون وتقدير شدته، مع إضافة فحوص عصبية جديدة ومقارنة خمسة نماذج انحدار.</span></p>
+        </div>
+      </li>
+      <li class="job">
+        <div class="when"><span data-l="en">Graduated Jan 2025</span><span data-l="ar">تخرجت يناير 2025</span></div>
+        <div>
+          <h3><span data-l="en">B.Sc. Artificial Intelligence</span><span data-l="ar">بكالوريوس الذكاء الاصطناعي</span></h3>
+          <p class="org"><span data-l="en">University of Jeddah</span><span data-l="ar">جامعة جدة</span></p>
+          <p class="d"><span data-l="en">GPA 4.59 of 5, second-class honors.</span><span data-l="ar">المعدل 4.59 من 5، مرتبة الشرف الثانية.</span></p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
 <section class="block" id="data">
   <div class="wrap">
-    <h2 class="sec"><span data-l="en">Data analysis</span><span data-l="ar">تحليل البيانات</span></h2>
+    <h2 class="sec"><span data-l="en">The data behind the AI</span><span data-l="ar">البيانات خلف الذكاء الاصطناعي</span></h2>
     <p class="intro">
-      <span data-l="en">Before any model, there's data to clean, model and explain. I build the pipelines, the databases and the dashboards people use to decide.</span>
-      <span data-l="ar">قبل أي نموذج هناك بيانات تحتاج إلى تنظيف ونمذجة وتفسير. أبني خطوط البيانات وقواعدها واللوحات التي يعتمد عليها الناس في قراراتهم.</span>
+      <span data-l="en">Good models need good data. Alongside the AI work I build the pipelines and databases that feed models, and the dashboards people use to decide.</span>
+      <span data-l="ar">النموذج الجيد يحتاج بيانات جيدة. إلى جانب عملي في الذكاء الاصطناعي أبني خطوط البيانات وقواعدها التي تغذّي النماذج، واللوحات التي يعتمد عليها الناس في قراراتهم.</span>
     </p>
     <div class="data-grid">
       <article class="dash">
@@ -586,54 +673,15 @@ html[data-lang="ar"] body{font-size:17.5px;line-height:1.85}
   </div>
 </section>
 
-<section class="block" id="experience">
-  <div class="wrap">
-    <h2 class="sec"><span data-l="en">Experience</span><span data-l="ar">الخبرات</span></h2>
-    <p class="intro"><span data-l="en">Production systems, research and automation.</span><span data-l="ar">أنظمة إنتاجية، وبحث علمي، وأتمتة.</span></p>
-    <ol class="timeline">
-      <li class="job">
-        <div class="when"><span data-l="en">Aug – Oct 2026</span><span data-l="ar">أغسطس – أكتوبر 2026</span></div>
-        <div>
-          <h3><span data-l="en">AI &amp; Automation Trainee</span><span data-l="ar">متدرّبة في الذكاء الاصطناعي والأتمتة</span></h3>
-          <p class="org">Grintafy</p>
-          <p class="d"><span data-l="en">Built Jessica, an AI marketing agent in n8n that plans content schedules and generates images and videos in the brand's identity for the marketing team.</span><span data-l="ar">بنيت «جيسيكا»، وكيل تسويق ذكي على n8n يُعدّ جداول المحتوى ويولّد الصور ومقاطع الفيديو بهوية العلامة التجارية لفريق التسويق.</span></p>
-        </div>
-      </li>
-      <li class="job">
-        <div class="when"><span data-l="en">Apr 2025 – May 2026</span><span data-l="ar">أبريل 2025 – مايو 2026</span></div>
-        <div>
-          <h3><span data-l="en">AI Researcher</span><span data-l="ar">باحثة في الذكاء الاصطناعي</span></h3>
-          <p class="org"><span data-l="en">Automated Trading for Information Technology, Riyadh (remote)</span><span data-l="ar">التداول الآلي لتقنية المعلومات، الرياض (عن بُعد)</span></p>
-          <p class="d"><span data-l="en">Built and ran the Thaqip financial data platform: Arabic sentiment pipelines, GCP infrastructure on GKE Autopilot, Cloud Run and Cloud SQL, PostgreSQL schema design, and integrations with FMP, Cbonds, Preqin, KAPSARC and GCC interbank rates.</span><span data-l="ar">بنيت وشغّلت منصة Thaqip للبيانات المالية: خطوط تحليل المشاعر العربية، والبنية السحابية على GKE Autopilot و Cloud Run و Cloud SQL، وتصميم قواعد بيانات PostgreSQL، وربط مصادر مثل FMP و Cbonds و Preqin و KAPSARC وأسعار الفائدة بين البنوك الخليجية.</span></p>
-        </div>
-      </li>
-      <li class="job">
-        <div class="when"><span data-l="en">Research internship</span><span data-l="ar">تدريب بحثي</span></div>
-        <div>
-          <h3><span data-l="en">Machine Learning Research Intern</span><span data-l="ar">متدرّبة بحثية في تعلّم الآلة</span></h3>
-          <p class="org"><span data-l="en">King Abdulaziz City for Science and Technology (KACST)</span><span data-l="ar">مدينة الملك عبدالعزيز للعلوم والتقنية</span></p>
-          <p class="d"><span data-l="en">Built a video-based system for early detection and severity scoring of Parkinson's disease, adding new neurological exams and comparing five regression models.</span><span data-l="ar">طوّرت نظامًا قائمًا على الفيديو للكشف المبكر عن مرض باركنسون وتقدير شدته، مع إضافة فحوص عصبية جديدة ومقارنة خمسة نماذج انحدار.</span></p>
-        </div>
-      </li>
-      <li class="job">
-        <div class="when"><span data-l="en">Graduated Jan 2025</span><span data-l="ar">تخرجت يناير 2025</span></div>
-        <div>
-          <h3><span data-l="en">B.Sc. Artificial Intelligence</span><span data-l="ar">بكالوريوس الذكاء الاصطناعي</span></h3>
-          <p class="org"><span data-l="en">University of Jeddah</span><span data-l="ar">جامعة جدة</span></p>
-          <p class="d"><span data-l="en">GPA 4.59 of 5, second-class honors.</span><span data-l="ar">المعدل 4.59 من 5، مرتبة الشرف الثانية.</span></p>
-        </div>
-      </li>
-    </ol>
-  </div>
-</section>
-
 <section class="block" id="skills">
-  <div class="wrap two">
+  <div class="wrap">
     <div>
-      <h3 class="sub"><span data-l="en">What I work with</span><span data-l="ar">الأدوات التي أعمل بها</span></h3>
-      <dl class="skills">
-        <dt><span data-l="en">Arabic NLP and LLMs</span><span data-l="ar">معالجة العربية والنماذج اللغوية</span></dt>
-        <dd>AraBERT, CAMeLBERT, Hugging Face Transformers, PyTorch, RAG, <span data-l="en">multi-agent systems</span><span data-l="ar">الأنظمة متعددة الوكلاء</span></dd>
+      <h2 class="sec"><span data-l="en">What I work with</span><span data-l="ar">الأدوات التي أعمل بها</span></h2>
+      <dl class="skills two">
+        <dt><span data-l="en">LLMs, agents and Arabic NLP</span><span data-l="ar">النماذج اللغوية والوكلاء ومعالجة العربية</span></dt>
+        <dd>LLMs (GPT, Gemini), RAG, <span data-l="en">multi-agent systems</span><span data-l="ar">الأنظمة متعددة الوكلاء</span>, LiteLLM, AraBERT, CAMeLBERT, Hugging Face Transformers, PyTorch, TensorFlow</dd>
+        <dt><span data-l="en">Computer vision</span><span data-l="ar">الرؤية الحاسوبية</span></dt>
+        <dd>InsightFace, MediaPipe, OpenCV, ONNX Runtime</dd>
         <dt><span data-l="en">Backend and cloud</span><span data-l="ar">الخلفية والسحابة</span></dt>
         <dd>Python, FastAPI, PostgreSQL, GCP (GKE, Cloud Run, Cloud SQL), Docker, Node.js, TypeScript</dd>
         <dt><span data-l="en">Data and BI</span><span data-l="ar">البيانات وذكاء الأعمال</span></dt>
@@ -642,15 +690,23 @@ html[data-lang="ar"] body{font-size:17.5px;line-height:1.85}
         <dd>n8n, <span data-l="en">LLM agents, generative image and video tools</span><span data-l="ar">وكلاء النماذج اللغوية، وأدوات توليد الصور والفيديو</span></dd>
       </dl>
     </div>
-    <div>
-      <h3 class="sub"><span data-l="en">Programs and certificates</span><span data-l="ar">البرامج والشهادات</span></h3>
-      <ul class="certs">
-        <li><b><span data-l="en">KAUST Academy AI Specialization</span><span data-l="ar">تخصص الذكاء الاصطناعي في أكاديمية كاوست</span></b><span data-l="en">Accepted, 2026–2027 cohort</span><span data-l="ar">مقبولة، دفعة 2026–2027</span></li>
-        <li><b><span data-l="en">Developing Generative AI Solutions</span><span data-l="ar">تطوير حلول الذكاء الاصطناعي التوليدي</span></b><span data-l="en">SDAIA, 2026</span><span data-l="ar">سدايا، 2026</span></li>
-        <li><b><span data-l="en">Google AI Professional Certificate</span><span data-l="ar">شهادة Google الاحترافية في الذكاء الاصطناعي</span></b><span data-l="en">Coursera, 2026</span><span data-l="ar">Coursera، 2026</span></li>
-        <li><b><span data-l="en">Business Intelligence Analytics Nanodegree</span><span data-l="ar">برنامج تحليلات ذكاء الأعمال</span></b><span data-l="en">Udacity, 2026</span><span data-l="ar">Udacity، 2026</span></li>
-      </ul>
-    </div>
+  </div>
+</section>
+
+<section class="block" id="courses">
+  <div class="wrap">
+    <h2 class="sec"><span data-l="en">Courses and certificates</span><span data-l="ar">الدورات والشهادات</span></h2>
+    <p class="intro"><span data-l="en">I keep learning in public: generative AI, agents, machine learning and data, with cybersecurity next.</span><span data-l="ar">أواصل التعلّم باستمرار: الذكاء الاصطناعي التوليدي، والوكلاء، وتعلّم الآلة، والبيانات، والأمن السيبراني حاليًا.</span></p>
+    <ul class="course-grid" style="list-style:none;margin:0;padding:0">
+      <li class="course"><b><span data-l="en">AI Specialization</span><span data-l="ar">تخصص الذكاء الاصطناعي</span></b><span><span data-l="en">KAUST Academy · 2026–2027 cohort</span><span data-l="ar">أكاديمية كاوست · دفعة 2026–2027</span></span><span class="tag now"><span data-l="en">In progress</span><span data-l="ar">قيد الدراسة</span></span></li>
+      <li class="course"><b><span data-l="en">Google Cybersecurity Professional Certificate</span><span data-l="ar">شهادة Google الاحترافية في الأمن السيبراني</span></b><span><span data-l="en">Coursera · 9 courses</span><span data-l="ar">Coursera · 9 دورات</span></span><span class="tag now"><span data-l="en">In progress</span><span data-l="ar">قيد الدراسة</span></span></li>
+      <li class="course"><b><span data-l="en">Developing Generative AI Solutions</span><span data-l="ar">تطوير حلول الذكاء الاصطناعي التوليدي</span></b><span><span data-l="en">SDAIA · capstone: RAGents</span><span data-l="ar">سدايا · مشروع التخرج: RAGents</span></span><span class="tag"><span data-l="en">May 2026</span><span data-l="ar">مايو 2026</span></span></li>
+      <li class="course"><b><span data-l="en">Google AI Professional Certificate</span><span data-l="ar">شهادة Google الاحترافية في الذكاء الاصطناعي</span></b><span><span data-l="en">Coursera · 7 courses</span><span data-l="ar">Coursera · 7 دورات</span></span><span class="tag"><span data-l="en">Jul 2026</span><span data-l="ar">يوليو 2026</span></span></li>
+      <li class="course"><b><span data-l="en">Business Intelligence Analytics Nanodegree</span><span data-l="ar">برنامج تحليلات ذكاء الأعمال</span></b><span><span data-l="en">Udacity · Power BI, DAX, data modeling</span><span data-l="ar">Udacity · Power BI و DAX ونمذجة البيانات</span></span><span class="tag"><span data-l="en">2026</span><span data-l="ar">2026</span></span></li>
+      <li class="course"><b><span data-l="en">Building Gen AI Agents for Enterprise: Beyond the Hype</span><span data-l="ar">بناء وكلاء الذكاء الاصطناعي التوليدي للمؤسسات</span></b><span><span data-l="en">Maven · Hamza Farooq</span><span data-l="ar">Maven · حمزة فاروق</span></span><span class="tag"><span data-l="en">Dec 2025</span><span data-l="ar">ديسمبر 2025</span></span></li>
+      <li class="course"><b><span data-l="en">Python for Data Science and Machine Learning Bootcamp</span><span data-l="ar">معسكر بايثون لعلم البيانات وتعلّم الآلة</span></b><span><span data-l="en">Udemy · Jose Portilla</span><span data-l="ar">Udemy · خوسيه بورتيا</span></span><span class="tag"><span data-l="en">Jan 2025</span><span data-l="ar">يناير 2025</span></span></li>
+      <li class="course"><b><span data-l="en">Introduction to Artificial Intelligence</span><span data-l="ar">مقدمة في الذكاء الاصطناعي</span></b><span><span data-l="en">KAUST Academy</span><span data-l="ar">أكاديمية كاوست</span></span><span class="tag"><span data-l="en">Nov 2024</span><span data-l="ar">نوفمبر 2024</span></span></li>
+    </ul>
   </div>
 </section>
 
