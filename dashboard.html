@@ -60,7 +60,7 @@ h1{font-size:clamp(26px,3.4vw,36px);font-weight:500;line-height:1.2;margin:14px 
 .panel.wide{grid-column:1/-1}
 .panel h2{font-size:17px;font-weight:500;margin:0}
 .panel p.cap{font-size:13.5px;color:var(--muted);margin:2px 0 12px}
-.chart{position:relative;height:280px}
+.chart{position:relative;height:280px;width:100%;direction:ltr}
 .panel.wide .chart{height:320px}
 .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted);margin-top:8px}
 .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-inline-end:6px}
@@ -362,7 +362,12 @@ function render() {
           return ` ${i.dataset.label}: ${fmtSAR(i.raw)}`;
         }}}}}});
 }
+const refit = () => requestAnimationFrame(() => Object.values(charts).forEach(c => c.resize()));
 setLang(L);
+document.getElementById('langBtn').addEventListener('click', refit);
+addEventListener('resize', refit);
+if (document.fonts) document.fonts.ready.then(refit);
+addEventListener('load', refit);
 </script>
 </body>
 </html>
