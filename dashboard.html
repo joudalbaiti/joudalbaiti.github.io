@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -25,6 +25,13 @@ a{color:inherit}
 header{padding-block:28px 8px}
 .back{font-size:14.5px;color:var(--muted);text-decoration:none}
 .back:hover{color:var(--text)}
+html[data-lang="en"] [data-l="ar"],html[data-lang="ar"] [data-l="en"]{display:none !important}
+html[data-lang="ar"] body{line-height:1.8}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lang{font:inherit;font-size:14px;font-weight:500;color:var(--night);background:#A78BFA;border:0;border-radius:999px;padding:6px 14px;cursor:pointer}
+.lang:hover{background:#C4B5FD}
+.heat td{direction:ltr}
+html[dir="rtl"] .scale .bar{background:linear-gradient(270deg,var(--heat-0),var(--heat-1))}
 h1{font-size:clamp(26px,3.4vw,36px);font-weight:500;line-height:1.2;margin:14px 0 8px}
 .sub{color:var(--muted);max-width:70ch;margin:0}
 .note{display:inline-block;margin-top:10px;font-size:13.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 12px}
@@ -74,16 +81,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </head>
 <body>
 <header class="wrap">
-  <a class="back" href="./">Back to portfolio</a>
-  <h1>Saudi F&amp;B sales and quality dashboard</h1>
-  <p class="sub">Sales, quality, forecasting and anomaly detection for a food manufacturer with three plants in Jeddah and one in Makkah, selling poultry, seafood, vegetables and condiments through four channels. Every number below is computed live in your browser from the same 51K-row dataset behind my Power BI report.</p>
-  <span class="note">Synthetic data, Jan 2023 – Jun 2026, for demonstration only</span>
+  <div class="topbar"><a class="back" href="./"><span data-l="en">← Back to portfolio</span><span data-l="ar">→ العودة للملف الشخصي</span></a>
+  <button class="lang" id="langBtn" type="button"><span data-l="en" lang="ar">العربية</span><span data-l="ar" lang="en">English</span></button></div>
+  <h1><span data-l="en">Saudi F&amp;B sales and quality dashboard</span><span data-l="ar">لوحة مبيعات وجودة الأغذية والمشروبات السعودية</span></h1>
+  <p class="sub"><span data-l="en">Sales, quality, forecasting and anomaly detection for a food manufacturer with three plants in Jeddah and one in Makkah, selling poultry, seafood, vegetables and condiments through four channels. Every number below is computed live in your browser from the same 51K-row dataset behind my Power BI report.</span><span data-l="ar">المبيعات والجودة والتنبؤ ورصد الحالات الشاذة لمصنع أغذية لديه ثلاثة مصانع في جدة ومصنع في مكة، يبيع الدواجن والمأكولات البحرية والخضروات والصلصات عبر أربع قنوات بيع. كل رقم في هذه الصفحة يُحسب مباشرة في متصفحك من نفس البيانات (51 ألف صف) التي بنيت عليها تقرير Power BI.</span></p>
+  <span class="note"><span data-l="en">Synthetic data, Jan 2023 – Jun 2026, for demonstration only</span><span data-l="ar">بيانات تركيبية من يناير 2023 إلى يونيو 2026، لأغراض العرض فقط. المبالغ بالريال السعودي، و«م» في المحاور تعني مليون</span></span>
 </header>
 
 <div class="filters" role="region" aria-label="Filters">
   <div class="wrap">
-    <div class="group" role="group" aria-label="Year" id="years"><span>Year</span></div>
-    <div class="group" role="group" aria-label="Category" id="cats"><span>Category</span></div>
+    <div class="group" role="group" aria-label="Year" id="years"><span><span data-l="en">Year</span><span data-l="ar">السنة</span></span></div>
+    <div class="group" role="group" aria-label="Category" id="cats"><span><span data-l="en">Category</span><span data-l="ar">الفئة</span></span></div>
   </div>
 </div>
 
@@ -92,51 +100,51 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
   <div class="grid">
     <section class="panel wide">
-      <h2>Monthly revenue</h2>
+      <h2><span data-l="en">Monthly revenue</span><span data-l="ar">الإيرادات الشهرية</span></h2>
       <p class="cap" id="trendCap"></p>
       <div class="chart"><canvas id="trend" aria-label="Monthly revenue chart" role="img"></canvas></div>
       <div class="legend" id="trendLegend"></div>
     </section>
 
     <section class="panel">
-      <h2>Revenue by channel</h2>
-      <p class="cap">Share of revenue for the current filters.</p>
+      <h2><span data-l="en">Revenue by channel</span><span data-l="ar">الإيرادات حسب قناة البيع</span></h2>
+      <p class="cap"><span data-l="en">Share of revenue for the current filters.</span><span data-l="ar">حصة كل قناة من الإيرادات حسب الفلاتر المختارة.</span></p>
       <div class="chart"><canvas id="channel" role="img" aria-label="Revenue by channel"></canvas></div>
     </section>
 
     <section class="panel">
-      <h2>Revenue by category</h2>
-      <p class="cap">Ignores the category filter so you can compare; the selected one is highlighted.</p>
+      <h2><span data-l="en">Revenue by category</span><span data-l="ar">الإيرادات حسب الفئة</span></h2>
+      <p class="cap"><span data-l="en">Ignores the category filter so you can compare; the selected one is highlighted.</span><span data-l="ar">لا يتأثر بفلتر الفئة لتسهل المقارنة، والفئة المختارة مميّزة.</span></p>
       <div class="chart"><canvas id="category" role="img" aria-label="Revenue by category"></canvas></div>
     </section>
 
     <section class="panel">
-      <h2>Defect rate by plant and category</h2>
-      <p class="cap">Defective units as a share of units sold. The worst combination is outlined.</p>
+      <h2><span data-l="en">Defect rate by plant and category</span><span data-l="ar">نسبة العيوب حسب المصنع والفئة</span></h2>
+      <p class="cap"><span data-l="en">Defective units as a share of units sold. The worst combination is outlined.</span><span data-l="ar">الوحدات المعيبة كنسبة من الوحدات المباعة، وأسوأ تركيبة محاطة بإطار.</span></p>
       <table class="heat" id="heat"></table>
       <div class="scale"><span id="hmMin"></span><span class="bar" aria-hidden="true"></span><span id="hmMax"></span></div>
     </section>
 
     <section class="panel">
-      <h2>What drives defects</h2>
+      <h2><span data-l="en">What drives defects</span><span data-l="ar">ما الذي يرفع نسبة العيوب</span></h2>
       <p class="cap" id="drvCap">Defect rate for each plant and channel, against the overall rate.</p>
       <div class="chart"><canvas id="drivers" role="img" aria-label="Defect rate by plant and channel"></canvas></div>
-      <div class="legend"><span><i class="dot" style="background:var(--series-2)"></i>Above the overall rate</span><span><i class="dot" style="background:var(--series-1)"></i>At or below it</span></div>
+      <div class="legend"><span><i class="dot" style="background:var(--series-2)"></i><span data-l="en">Above the overall rate</span><span data-l="ar">أعلى من النسبة العامة</span></span><span><i class="dot" style="background:var(--series-1)"></i><span data-l="en">At or below it</span><span data-l="ar">مساوية لها أو أقل</span></span></div>
     </section>
 
     <section class="panel wide">
-      <h2>Daily revenue anomalies</h2>
+      <h2><span data-l="en">Daily revenue anomalies</span><span data-l="ar">الحالات الشاذة في الإيرادات اليومية</span></h2>
       <p class="cap" id="anomCap"></p>
       <div class="chart"><canvas id="anom" role="img" aria-label="Daily revenue with anomalies"></canvas></div>
-      <div class="legend"><span><i style="background:var(--series-1)"></i>Daily revenue</span><span><i style="background:#A9A1C4"></i>Expected (28-day rolling median)</span><span><i class="dot" style="background:var(--series-2)"></i>Flagged anomaly</span></div>
+      <div class="legend"><span><i style="background:var(--series-1)"></i><span data-l="en">Daily revenue</span><span data-l="ar">الإيرادات اليومية</span></span><span><i style="background:#A9A1C4"></i><span data-l="en">Expected (28-day rolling median)</span><span data-l="ar">المتوقع (الوسيط المتحرك لـ 28 يومًا)</span></span><span><i class="dot" style="background:var(--series-2)"></i><span data-l="en">Flagged anomaly</span><span data-l="ar">حالة شاذة</span></span></div>
     </section>
   </div>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>Built by Joud Albaiti. Original report in Power BI (star schema, DAX, AI visuals).</span>
-    <a href="https://github.com/joudalbaiti/saudi-fnb-analytics-dashboard" target="_blank" rel="noopener">Power BI file and data on GitHub</a>
+    <span><span data-l="en">Built by Joud Albaiti. Original report in Power BI (star schema, DAX, AI visuals).</span><span data-l="ar">من إعداد جود البيتي. التقرير الأصلي على Power BI (مخطط النجمة، DAX، عناصر الذكاء الاصطناعي).</span></span>
+    <a href="https://github.com/joudalbaiti/saudi-fnb-analytics-dashboard" target="_blank" rel="noopener"><span data-l="en">Power BI file and data on GitHub</span><span data-l="ar">ملف Power BI والبيانات على GitHub</span></a>
   </div>
 </footer>
 
@@ -156,11 +164,19 @@ Chart.defaults.plugins.tooltip.borderWidth = 1;
 Chart.defaults.plugins.tooltip.padding = 10;
 Chart.defaults.animation = matchMedia('(prefers-reduced-motion: reduce)').matches ? false : {duration: 300};
 
-const fmtSAR = v => 'SAR ' + (v >= 1e6 ? (v/1e6).toFixed(2) + 'M' : v >= 1e3 ? (v/1e3).toFixed(0) + 'K' : Math.round(v));
-const fmtN = v => v >= 1e6 ? (v/1e6).toFixed(2) + 'M' : v >= 1e3 ? (v/1e3).toFixed(1) + 'K' : String(Math.round(v));
+const root = document.documentElement;
+let L = 'en';
+try { L = new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang') || ((navigator.language || '').startsWith('ar') ? 'ar' : 'en'); } catch (e) {}
+if (L !== 'ar') L = 'en';
+const AR = {cats: ['الدواجن', 'المأكولات البحرية', 'الخضروات', 'الصلصات'], channels: ['سلاسل المطاعم', 'سلاسل التجزئة', 'الجملة', 'الفنادق والمطاعم والمقاهي'], plants: ['مصنع جدة 1', 'مصنع جدة 2', 'مصنع جدة 3', 'مصنع مكة']};
+const N = k => L === 'ar' ? AR[k] : D[k];
+const t = (en, ar) => L === 'ar' ? ar : en;
+const fmtSAR = v => { const n = v >= 1e6 ? (v/1e6).toFixed(2) + t('M', ' مليون') : v >= 1e3 ? (v/1e3).toFixed(0) + t('K', ' ألف') : String(Math.round(v)); return t('SAR ' + n, n + ' ريال'); };
+const fmtAx = v => L !== 'ar' ? fmtSAR(v) : v >= 1e6 ? +(v/1e6).toFixed(1) + ' م' : v >= 1e3 ? Math.round(v/1e3) + ' ألف' : String(Math.round(v));
+const fmtN = v => v >= 1e6 ? (v/1e6).toFixed(2) + t('M', ' مليون') : v >= 1e3 ? (v/1e3).toFixed(1) + t('K', ' ألف') : String(Math.round(v));
 const pct = (v, d = 2) => (v * 100).toFixed(d) + '%';
 const MONTHS = D.months, YEARS = [...new Set(MONTHS.map(m => m.slice(0, 4)))];
-const monthLabel = m => new Date(m + '-01T00:00:00').toLocaleString('en', {month: 'short', year: 'numeric'});
+const monthLabel = m => new Date(m + '-01T00:00:00').toLocaleString(L === 'ar' ? 'ar-u-ca-gregory-nu-latn' : 'en', {month: L === 'ar' ? 'long' : 'short', year: 'numeric'});
 
 let state = {year: 'all', cat: 'all'};
 
@@ -179,8 +195,19 @@ function segButtons(el, items, key) {
     el.appendChild(b);
   });
 }
-segButtons(document.getElementById('years'), [['all', 'All'], ...YEARS.map(y => [y, y])], 'year');
-segButtons(document.getElementById('cats'), [['all', 'All'], ...D.cats.map((c, i) => [String(i), c])], 'cat');
+function buildFilters() {
+  ['years', 'cats'].forEach(id => document.getElementById(id).querySelectorAll('.seg').forEach(x => x.remove()));
+  segButtons(document.getElementById('years'), [['all', t('All', 'الكل')], ...YEARS.map(y => [y, y])], 'year');
+  segButtons(document.getElementById('cats'), [['all', t('All', 'الكل')], ...N('cats').map((c, i) => [String(i), c])], 'cat');
+}
+function setLang(l) {
+  L = l; root.setAttribute('data-lang', l); root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
+  document.title = t('Saudi F&B Dashboard · Joud Albaiti', 'لوحة الأغذية والمشروبات السعودية · جود البيتي');
+  Chart.defaults.plugins.tooltip.rtl = l === 'ar';
+  try { localStorage.setItem('lang', l); } catch (e) {}
+  buildFilters(); render();
+}
+document.getElementById('langBtn').addEventListener('click', () => setLang(L === 'ar' ? 'en' : 'ar'));
 
 const inYear = mi => state.year === 'all' || MONTHS[mi].startsWith(state.year);
 const inCat = ci => state.cat === 'all' || String(ci) === state.cat;
@@ -233,56 +260,56 @@ function render() {
 
   /* KPIs */
   const k = [
-    ['Revenue', fmtSAR(rev), `${months.length} months`],
-    ['Units sold', fmtN(units), `${fmtSAR(rev / units).replace('SAR ', 'SAR ')} per unit`],
-    ['Defect rate', pct(def / units), `${fmtN(def)} defective units`],
-    ['Month over month', mom === null ? '–' : (mom >= 0 ? '+' : '') + pct(mom, 1), mom === null ? '' : `${monthLabel(MONTHS[months[last]])} vs prior month`, mom],
-    ['Top channel', D.channels[top], `${pct(byCh[top] / rev, 1)} of revenue`],
+    [t('Revenue', 'الإيرادات'), fmtSAR(rev), t(`${months.length} months`, `${months.length} شهرًا`)],
+    [t('Units sold', 'الوحدات المباعة'), fmtN(units), t(`${fmtSAR(rev / units)} per unit`, `${fmtSAR(rev / units)} للوحدة`)],
+    [t('Defect rate', 'نسبة العيوب'), pct(def / units), t(`${fmtN(def)} defective units`, `${fmtN(def)} وحدة معيبة`)],
+    [t('Month over month', 'التغير الشهري'), mom === null ? '–' : (mom >= 0 ? '+' : '') + pct(mom, 1), mom === null ? '' : t(`${monthLabel(MONTHS[months[last]])} vs prior month`, `${monthLabel(MONTHS[months[last]])} مقارنة بالشهر السابق`), mom],
+    [t('Top channel', 'أعلى قناة بيع'), N('channels')[top], t(`${pct(byCh[top] / rev, 1)} of revenue`, `${pct(byCh[top] / rev, 1)} من الإيرادات`)],
   ];
   document.getElementById('kpis').innerHTML = k.map(([l, v, d, m]) => {
     const cls = m === undefined || m === null ? '' : m >= 0 ? 'up' : 'down';
     const arrow = cls === 'up' ? '▲ ' : cls === 'down' ? '▼ ' : '';
-    return `<div class="kpi"><div class="l">${l}</div><div class="v ${cls}">${arrow}${v}</div><div class="d">${d}</div></div>`;
+    return `<div class="kpi"><div class="l">${l}</div><div class="v ${cls}"><bdi>${arrow}${v}</bdi></div><div class="d">${d}</div></div>`;
   }).join('');
 
   /* trend + forecast */
   const labels = months.map(mi => MONTHS[mi]);
-  const ds = [{label: 'Revenue', data: byMonth, borderColor: C1, backgroundColor: C1, borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: .25}];
-  let legend = `<span><i style="background:${C1}"></i>Actual revenue</span>`;
+  const ds = [{label: t('Revenue', 'الإيرادات'), data: byMonth, borderColor: C1, backgroundColor: C1, borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: .25}];
+  let legend = `<span><i style="background:${C1}"></i>${t('Actual revenue', 'الإيرادات الفعلية')}</span>`;
   if (state.year === 'all') {
     const fc = forecast(byMonth), fm = nextMonths(labels[labels.length - 1], 6);
     const pad = Array(byMonth.length - 1).fill(null);
     labels.push(...fm);
-    ds.push({label: 'Forecast', data: [...pad, byMonth[last], ...fc.map(f => f.v)], borderColor: C2, borderDash: [6, 4], borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: .25});
-    ds.push({label: '95% upper', data: [...pad, byMonth[last], ...fc.map(f => f.hi)], borderWidth: 0, pointRadius: 0, fill: '+1', backgroundColor: 'rgba(210,142,5,.18)'});
-    ds.push({label: '95% lower', data: [...pad, byMonth[last], ...fc.map(f => f.lo)], borderWidth: 0, pointRadius: 0, fill: false});
-    legend += `<span><i style="background:${C2}"></i>Forecast, next 6 months</span><span><i class="band" style="background:${C2}"></i>95% interval</span>`;
-    document.getElementById('trendCap').textContent = 'Revenue per month, with a 6-month forecast: each month of last year scaled by the year-over-year growth rate, with an interval from that method\'s historical errors.';
+    ds.push({label: t('Forecast', 'التنبؤ'), data: [...pad, byMonth[last], ...fc.map(f => f.v)], borderColor: C2, borderDash: [6, 4], borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: .25});
+    ds.push({label: '95%+', band: 1, data: [...pad, byMonth[last], ...fc.map(f => f.hi)], borderWidth: 0, pointRadius: 0, fill: '+1', backgroundColor: 'rgba(210,142,5,.18)'});
+    ds.push({label: '95%-', band: 1, data: [...pad, byMonth[last], ...fc.map(f => f.lo)], borderWidth: 0, pointRadius: 0, fill: false});
+    legend += `<span><i style="background:${C2}"></i>${t('Forecast, next 6 months', 'التنبؤ للأشهر الستة القادمة')}</span><span><i class="band" style="background:${C2}"></i>${t('95% interval', 'نطاق الثقة 95%')}</span>`;
+    document.getElementById('trendCap').textContent = t('Revenue per month, with a 6-month forecast: each month of last year scaled by the year-over-year growth rate, with an interval from that method\'s historical errors.', 'الإيرادات الشهرية مع تنبؤ لستة أشهر: كل شهر من العام الماضي مضروبًا في نسبة النمو السنوي، مع نطاق ثقة مبني على أخطاء هذه الطريقة سابقًا.');
   } else {
-    document.getElementById('trendCap').textContent = `Revenue per month in ${state.year}. Choose All to see the 6-month forecast.`;
+    document.getElementById('trendCap').textContent = t(`Revenue per month in ${state.year}. Choose All to see the 6-month forecast.`, `الإيرادات الشهرية في ${state.year}. اختر «الكل» لرؤية التنبؤ لستة أشهر.`);
   }
   document.getElementById('trendLegend').innerHTML = legend;
   upsert('trend', {type: 'line', data: {labels, datasets: ds}, options: {
     maintainAspectRatio: false, interaction: {mode: 'index', intersect: false},
     scales: {x: axis({grid: {display: false}, ticks: {maxTicksLimit: 10, callback(v) { return monthLabel(this.getLabelForValue(v)); }}}),
-             y: axis({ticks: {callback: v => fmtSAR(v)}})},
+             y: axis({position: L === 'ar' ? 'right' : 'left', ticks: {callback: v => fmtAx(v)}})},
     plugins: {tooltip: {filter: i => !i.dataset.label.startsWith('95%') || true,
-      callbacks: {title: it => monthLabel(it[0].label), label: i => i.raw == null ? null : ` ${i.dataset.label}: ${fmtSAR(i.raw)}`}}}
+      callbacks: {title: it => monthLabel(it[0].label), label: i => i.raw == null ? null : ` ${i.dataset.band ? t(i.dataset.label === '95%+' ? '95% upper' : '95% lower', i.dataset.label === '95%+' ? 'الحد الأعلى 95%' : 'الحد الأدنى 95%') : i.dataset.label}: ${fmtSAR(i.raw)}`}}}
   }});
 
   /* channel bars */
-  upsert('channel', {type: 'bar', data: {labels: D.channels, datasets: [{data: byCh, backgroundColor: C1, borderRadius: 4, borderSkipped: 'start', maxBarThickness: 26}]},
+  upsert('channel', {type: 'bar', data: {labels: N('channels'), datasets: [{data: byCh, backgroundColor: C1, borderRadius: 4, borderSkipped: 'start', maxBarThickness: 26}]},
     options: {indexAxis: 'y', maintainAspectRatio: false,
-      scales: {x: axis({ticks: {maxRotation: 0, maxTicksLimit: 5, callback: v => fmtSAR(v)}}), y: axis({grid: {display: false}})},
+      scales: {x: axis({reverse: L === 'ar', ticks: {maxRotation: 0, maxTicksLimit: 5, callback: v => fmtAx(v)}}), y: axis({position: L === 'ar' ? 'right' : 'left', grid: {display: false}})},
       plugins: {tooltip: {callbacks: {label: i => ` ${fmtSAR(i.raw)} (${pct(i.raw / rev, 1)})`}}}}});
 
   /* category bars (ignores category filter) */
   const byCat = D.cats.map((_, c) => sum(RA.filter(r => r[1] === c), 5)), totA = byCat.reduce((a, b) => a + b, 0);
-  upsert('category', {type: 'bar', data: {labels: D.cats, datasets: [{data: byCat,
+  upsert('category', {type: 'bar', data: {labels: N('cats'), datasets: [{data: byCat,
       backgroundColor: D.cats.map((_, i) => state.cat === 'all' || String(i) === state.cat ? C1 : 'rgba(139,92,246,.28)'),
       borderRadius: 4, borderSkipped: 'start', maxBarThickness: 46}]},
     options: {maintainAspectRatio: false,
-      scales: {x: axis({grid: {display: false}}), y: axis({ticks: {callback: v => fmtSAR(v)}})},
+      scales: {x: axis({grid: {display: false}}), y: axis({position: L === 'ar' ? 'right' : 'left', ticks: {callback: v => fmtAx(v)}})},
       plugins: {tooltip: {callbacks: {label: i => ` ${fmtSAR(i.raw)} (${pct(i.raw / totA, 1)})`}}}}});
 
   /* heatmap: plant x category */
@@ -291,25 +318,25 @@ function render() {
   const flat = M.flat(), mn = Math.min(...flat), mx = Math.max(...flat);
   const mix = t => { const a = [0x17, 0x35, 0x43], b = [0x5f, 0xd3, 0xbd]; return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * t)).join(',')})`; };
   document.getElementById('heat').innerHTML =
-    `<thead><tr><th scope="col">Plant</th>${D.cats.map((c, i) => `<th scope="col"${state.cat !== 'all' && String(i) !== state.cat ? ' style="opacity:.45"' : ''}>${c}</th>`).join('')}</tr></thead>` +
-    `<tbody>${M.map((row, p) => `<tr><th scope="row">${D.plants[p]}</th>${row.map((v, c) => {
+    `<thead><tr><th scope="col">${t('Plant', 'المصنع')}</th>${N('cats').map((c, i) => `<th scope="col"${state.cat !== 'all' && String(i) !== state.cat ? ' style="opacity:.45"' : ''}>${c}</th>`).join('')}</tr></thead>` +
+    `<tbody>${M.map((row, p) => `<tr><th scope="row">${N('plants')[p]}</th>${row.map((v, c) => {
       const t = (v - mn) / (mx - mn || 1);
-      return `<td class="${v === mx ? 'hi' : ''}" style="background:${mix(t)};color:${t > .62 ? '#120E22' : TEXT}" title="${D.plants[p]}, ${D.cats[c]}: ${pct(v)}">${pct(v, 1)}</td>`;
+      return `<td class="${v === mx ? 'hi' : ''}" style="background:${mix(t)};color:${t > .62 ? '#120E22' : TEXT}" title="${N('plants')[p]}، ${N('cats')[c]}: ${pct(v)}">${pct(v, 1)}</td>`;
     }).join('')}</tr>`).join('')}</tbody>`;
   document.getElementById('hmMin').textContent = pct(mn, 1);
   document.getElementById('hmMax').textContent = pct(mx, 1);
 
   /* drivers: defect rate by plant and by channel vs overall */
   const overall = def / units;
-  document.getElementById('drvCap').textContent = `Defect rate for each plant and channel. The overall rate for these filters is ${pct(overall)}.`;
+  document.getElementById('drvCap').textContent = t(`Defect rate for each plant and channel. The overall rate for these filters is ${pct(overall)}.`, `نسبة العيوب لكل مصنع وقناة بيع. النسبة العامة حسب الفلاتر المختارة ${pct(overall)}.`);
   const rate = (idx, k) => { const rs = R.filter(r => r[idx] === k); return sum(rs, 6) / sum(rs, 4); };
-  const dl = [...D.plants, ...D.channels];
+  const dl = [...N('plants'), ...N('channels')];
   const dv = [...D.plants.map((_, p) => rate(3, p)), ...D.channels.map((_, c) => rate(2, c))];
   upsert('drivers', {type: 'bar', data: {labels: dl, datasets: [{data: dv,
       backgroundColor: dv.map(v => v > overall ? C2 : C1), borderRadius: 4, borderSkipped: 'start', maxBarThickness: 22}]},
     options: {indexAxis: 'y', maintainAspectRatio: false,
-      scales: {x: axis({min: 0, ticks: {callback: v => pct(v, 1)}}), y: axis({grid: {display: false}})},
-      plugins: {tooltip: {callbacks: {label: i => ` ${pct(i.raw)} defect rate (${i.raw > overall ? 'above' : 'below'} overall ${pct(overall)})`}}}}});
+      scales: {x: axis({min: 0, reverse: L === 'ar', ticks: {callback: v => pct(v, 1)}}), y: axis({position: L === 'ar' ? 'right' : 'left', grid: {display: false}})},
+      plugins: {tooltip: {callbacks: {label: i => t(` ${pct(i.raw)} defect rate (${i.raw > overall ? 'above' : 'below'} overall ${pct(overall)})`, ` نسبة العيوب ${pct(i.raw)} (${i.raw > overall ? 'أعلى من' : 'أقل من'} النسبة العامة ${pct(overall)})`)}}}}});
 
   /* anomalies: rolling median + MAD */
   const [sy, sm, sd] = D.start.split('-').map(Number);
@@ -322,20 +349,20 @@ function render() {
   const scale = 1.4826 * med(res.map(Math.abs));
   const flags = idx.filter(i => Math.abs(res[i]) > 3.5 * scale);
   document.getElementById('anomCap').textContent =
-    `${flags.length} unusual day${flags.length === 1 ? '' : 's'} flagged: revenue more than 3.5 robust deviations from the 28-day rolling median.`;
+    t(`${flags.length} unusual day${flags.length === 1 ? '' : 's'} flagged: revenue more than 3.5 robust deviations from the 28-day rolling median.`, `رُصد ${flags.length} يومًا غير اعتيادي: إيرادات تبتعد أكثر من 3.5 انحراف عن الوسيط المتحرك لـ 28 يومًا.`);
   upsert('anom', {type: 'line', data: {labels: idx.map(i => dates[i]), datasets: [
-      {label: 'Daily revenue', data: idx.map(i => y[i]), borderColor: C1, borderWidth: 1.5, pointRadius: 0, pointHoverRadius: 4, order: 2},
-      {label: 'Expected', data: idx.map(i => exp[i]), borderColor: '#A9A1C4', borderWidth: 1.5, borderDash: [4, 3], pointRadius: 0, pointHoverRadius: 0, order: 3},
+      {label: t('Daily revenue', 'الإيرادات اليومية'), data: idx.map(i => y[i]), borderColor: C1, borderWidth: 1.5, pointRadius: 0, pointHoverRadius: 4, order: 2},
+      {label: t('Expected', 'المتوقع'), data: idx.map(i => exp[i]), borderColor: '#A9A1C4', borderWidth: 1.5, borderDash: [4, 3], pointRadius: 0, pointHoverRadius: 0, order: 3},
       {label: 'Anomaly', type: 'scatter', data: flags.map(i => ({x: dates[i], y: y[i]})), backgroundColor: C2, borderColor: '#1A1530', borderWidth: 2, pointRadius: 6, pointHoverRadius: 8, order: 1}]},
     options: {maintainAspectRatio: false, interaction: {mode: 'nearest', axis: 'x', intersect: false},
-      scales: {x: axis({type: 'category', grid: {display: false}, ticks: {maxTicksLimit: 8, autoSkip: true}}), y: axis({ticks: {callback: v => fmtSAR(v)}})},
+      scales: {x: axis({type: 'category', grid: {display: false}, ticks: {maxTicksLimit: 8, autoSkip: true}}), y: axis({position: L === 'ar' ? 'right' : 'left', ticks: {callback: v => fmtAx(v)}})},
       plugins: {tooltip: {callbacks: {
         label: i => {
-          if (i.dataset.label === 'Anomaly') { const k = flags[i.dataIndex], dev = y[k] / exp[k] - 1; return ` Anomaly: ${fmtSAR(y[k])} (${dev >= 0 ? '+' : ''}${pct(dev, 0)} vs expected)`; }
+          if (i.dataset.label === 'Anomaly') { const k = flags[i.dataIndex], dev = y[k] / exp[k] - 1; return t(` Anomaly: ${fmtSAR(y[k])} (${dev >= 0 ? '+' : ''}${pct(dev, 0)} vs expected)`, ` حالة شاذة: ${fmtSAR(y[k])} (${dev >= 0 ? '+' : ''}${pct(dev, 0)} عن المتوقع)`); }
           return ` ${i.dataset.label}: ${fmtSAR(i.raw)}`;
         }}}}}});
 }
-render();
+setLang(L);
 </script>
 </body>
 </html>
