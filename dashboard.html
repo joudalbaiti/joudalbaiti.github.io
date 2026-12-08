@@ -239,8 +239,8 @@ function nextMonths(last, h) {
 /* ---------- charts ---------- */
 const charts = {};
 function upsert(id, cfg) {
-  if (charts[id]) { charts[id].data = cfg.data; charts[id].options = cfg.options; charts[id].update(); }
-  else charts[id] = new Chart(document.getElementById(id), cfg);
+  if (charts[id]) charts[id].destroy();
+  charts[id] = new Chart(document.getElementById(id), cfg);
 }
 const axis = (extra = {}) => ({grid: {color: 'rgba(53,43,87,.45)', drawTicks: false}, border: {display: false}, ticks: {padding: 8}, ...extra});
 
