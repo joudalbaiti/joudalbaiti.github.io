@@ -388,6 +388,11 @@ section.block:nth-of-type(even){background:rgba(255,255,255,.55)}
 .proof li{display:flex;flex-direction:column;align-items:flex-start;padding-inline:16px;border-inline-start:1px solid var(--line)}
 .proof li:first-child{padding-inline-start:0;border-inline-start:0}
 .proof b{font-size:26px;line-height:1.2;color:var(--teal)}
+
+/* English mode: name and floating letters in Latin type */
+html[data-lang="en"] .name-stack .name-ar{direction:ltr;font-family:"Space Grotesk","Inter",sans-serif;font-weight:700;letter-spacing:-.035em}
+html[data-lang="en"] .name-en{font-family:"IBM Plex Sans Arabic",sans-serif;direction:rtl;text-align:left}
+.glyphs.latin span{font-family:"Space Grotesk","Inter",sans-serif;font-weight:600;font-size:calc(var(--fs) * .62)!important;opacity:.6}
 /* floating letters */
 .glyphs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .glyphs span{position:absolute;font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;line-height:1;color:var(--glyph);opacity:.75;
@@ -485,15 +490,15 @@ section.block:nth-of-type(even){background:rgba(255,255,255,.55)}
 
 <main>
 <section class="hero" id="hero">
-  <div class="glyphs" aria-hidden="true" data-glyphs="بتجدرسعفقكلمنهويذض"></div>
+  <div class="glyphs" aria-hidden="true" data-glyphs="بتجدرسعفقكلمنهويذض" data-glyphs-en="JOUDALBAITINLPRAG"></div>
   <div class="wrap">
     <div>
       <p class="eyebrow"><span data-l="en">AI Engineer · Jeddah, Saudi Arabia</span><span data-l="ar">مهندسة ذكاء اصطناعي · جدة، السعودية</span></p>
       <div class="name-stack">
-        <p class="name-ar name-echo" lang="ar" aria-hidden="true">جود البيتي</p>
-        <p class="name-ar" lang="ar">جود البيتي</p>
+        <p class="name-ar name-echo" aria-hidden="true"><span data-l="ar" lang="ar">جود البيتي</span><span data-l="en" lang="en">Joud Albaiti</span></p>
+        <p class="name-ar"><span data-l="ar" lang="ar">جود البيتي</span><span data-l="en" lang="en">Joud Albaiti</span></p>
       </div>
-      <h1 class="name-en" lang="en" dir="ltr">Joud Albaiti</h1>
+      <h1 class="name-en"><span data-l="ar" lang="en" dir="ltr">Joud Albaiti</span><span data-l="en" lang="ar" dir="rtl">جود البيتي</span></h1>
       <p class="role">
         <span data-l="en">I turn messy data into AI people actually use.</span>
         <span data-l="ar">أحوّل البيانات المبعثرة إلى ذكاء اصطناعي يستخدمه الناس فعلاً.</span>
@@ -806,7 +811,7 @@ section.block:nth-of-type(even){background:rgba(255,255,255,.55)}
 </section>
 
 <section class="block" id="data">
-  <div class="glyphs" aria-hidden="true" data-glyphs="شصضطظغخثزحلمعق"></div>
+  <div class="glyphs" aria-hidden="true" data-glyphs="شصضطظغخثزحلمعق" data-glyphs-en="DATASQLBIKPIETL"></div>
   <div class="wrap">
     <h2 class="sec"><span data-l="en">The data behind the AI</span><span data-l="ar">البيانات خلف الذكاء الاصطناعي</span></h2>
     <p class="intro">
@@ -1234,7 +1239,7 @@ section.block:nth-of-type(even){background:rgba(255,255,255,.55)}
   }
   /* ---------- floating Arabic letters ---------- */
   document.querySelectorAll('.glyphs').forEach(function(field, fi){
-    var host = field.parentElement, chars = field.getAttribute('data-glyphs').split(''), items = [];
+    var host = field.parentElement, chars = field.getAttribute('data-glyphs').split(''), charsEn = (field.getAttribute('data-glyphs-en') || '').split(''), items = [];
     chars.forEach(function(ch, i){
       var el = document.createElement('span');
       var x = ((i * 37 + fi * 13) % 97) / 100, y = ((i * 53 + fi * 29) % 89) / 100 + 0.04;
@@ -1243,8 +1248,11 @@ section.block:nth-of-type(even){background:rgba(255,255,255,.55)}
       el.style.left = (x * 100) + '%'; el.style.top = (y * 100) + '%';
       el.style.fontSize = fs + 'px'; el.style.setProperty('--fs', fs + 'px');
       field.appendChild(el);
-      items.push({el: el, x: x, y: y, s: i % 2 ? 1 : -1});
+      items.push({el: el, x: x, y: y, s: i % 2 ? 1 : -1, ar: ch, en: charsEn.length ? charsEn[i % charsEn.length] : ch});
     });
+    function setLetters(){ var en = !isAr(); field.classList.toggle('latin', en); items.forEach(function(it){ it.el.textContent = en ? it.en : it.ar; }); }
+    setLetters();
+    var lbtn = document.getElementById('langBtn'); if (lbtn) lbtn.addEventListener('click', function(){ setTimeout(setLetters, 0); });
     if (reduce) return;
     var raf = 0, px = -9999, py = -9999;
     function paint(){
