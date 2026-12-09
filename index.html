@@ -23,7 +23,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232346E8'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif'%3E%D8%AC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --night:#EEF1F5;
@@ -38,12 +38,12 @@
   --saffron:#B4530A;
   --saffron-soft:rgba(232,100,31,.12);
   --glyph:#D5DBE5;
-  --echo:#C9D4F8;
+  --echo:#DCE3FB;
   --shadow:0 30px 60px -32px rgba(13,21,38,.32);
   --radius-s:6px;
   --radius-l:18px;
   --maxw:1360px;
-  --display:"Fraunces",Georgia,serif;
+  --display:"Space Grotesk","Inter",sans-serif;
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -81,7 +81,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,textarea:focus-visibl
 .hero{padding-block:72px 96px}
 .hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:start}
 @media (max-width:960px){.hero .wrap{grid-template-columns:1fr;gap:40px}.hero{padding-block:40px 72px}}
-.name-ar{font-family:"Reem Kufi",sans-serif;font-weight:700;direction:rtl;
+.name-ar{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;direction:rtl;
   font-size:clamp(68px,11vw,132px);line-height:1;margin:0;color:var(--teal);
   text-align:start}
 html[data-lang="en"] .name-ar{text-align:left}
@@ -294,11 +294,11 @@ html[data-lang="ar"] body{font-size:17.5px;line-height:1.85}
 
 /* ===== redesign: light, wide, interactive ===== */
 html[data-lang="ar"] body{font-family:"IBM Plex Sans Arabic","Inter",sans-serif}
-.role,.block h2.sec,.contact h2,.paper h3,.proj h3,.dash h3,.mini h3,.job h3{font-family:var(--display);font-weight:600;letter-spacing:-.015em}
+.role,.block h2.sec,.contact h2,.paper h3,.proj h3,.dash h3,.mini h3,.job h3{font-family:var(--display);font-weight:700;letter-spacing:-.025em}
 html[data-lang="ar"] .role,html[data-lang="ar"] .block h2.sec,html[data-lang="ar"] .contact h2{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;letter-spacing:0;line-height:1.4}
 html[data-lang="ar"] .paper h3,html[data-lang="ar"] .proj h3,html[data-lang="ar"] .dash h3,html[data-lang="ar"] .mini h3,html[data-lang="ar"] .job h3{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:600;letter-spacing:0}
 .lede,.block p.intro,.contact p{max-width:62ch}
-.role{max-width:26ch;font-size:clamp(30px,3.6vw,48px);line-height:1.1}
+.role{max-width:22ch;font-size:clamp(34px,4vw,56px);line-height:1.06;margin-top:18px}
 .eyebrow{color:var(--teal);background:var(--teal-soft);border-radius:6px;letter-spacing:.06em}
 section.block{border-top:0;position:relative}
 section.block:nth-of-type(even){background:rgba(255,255,255,.55)}
@@ -352,14 +352,14 @@ section.block:nth-of-type(even){background:rgba(255,255,255,.55)}
 @media (prefers-reduced-motion:reduce){.tabs main>section.tab-on{animation:none}}
 /* floating letters */
 .glyphs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.glyphs span{position:absolute;font-family:"Reem Kufi",sans-serif;font-weight:700;line-height:1;color:var(--glyph);opacity:.75;
+.glyphs span{position:absolute;font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;line-height:1;color:var(--glyph);opacity:.75;
   transition:transform .4s cubic-bezier(.2,.8,.2,1),color .3s,opacity .3s;will-change:transform;user-select:none}
 .glyphs span.hot{color:var(--teal);opacity:.5}
 @media (max-width:700px){.glyphs span{font-size:min(var(--fs),44px)!important}}
 
 /* layered name */
 .name-stack{position:relative;perspective:900px;margin:0}
-.name-stack .name-ar{font-size:clamp(60px,7.4vw,124px);line-height:1.15;white-space:nowrap;transition:transform .35s cubic-bezier(.2,.8,.2,1);
+.name-stack .name-ar{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:clamp(52px,5.6vw,84px);line-height:1.2;white-space:nowrap;transition:transform .35s cubic-bezier(.2,.8,.2,1);
   transform:translate(calc(var(--px,0)*6px),calc(var(--py,0)*6px)) rotateY(calc(var(--px,0)*8deg)) rotateX(calc(var(--py,0)*-6deg))}
 .name-stack .name-echo{position:absolute;inset:0;color:var(--echo);
   transform:translate(calc(var(--px,0)*-22px),calc(var(--py,0)*-22px)) rotateY(calc(var(--px,0)*8deg)) rotateX(calc(var(--py,0)*-6deg))}
@@ -441,11 +441,11 @@ section.block:nth-of-type(even){background:rgba(255,255,255,.55)}
       </div>
       <h1 class="name-en" lang="en" dir="ltr">Joud Albaiti</h1>
       <p class="role">
-        <span data-l="en">AI engineer. I build LLM agents, Arabic NLP models and computer vision systems.</span>
-        <span data-l="ar">مهندسة ذكاء اصطناعي. أبني وكلاء النماذج اللغوية، ونماذج معالجة اللغة العربية، وأنظمة الرؤية الحاسوبية.</span>
+        <span data-l="en">I turn messy data into AI people actually use.</span>
+        <span data-l="ar">أحوّل البيانات المبعثرة إلى ذكاء اصطناعي يستخدمه الناس فعلاً.</span>
       </p>
       <p class="lede">
-        <span data-l="en">I take AI from idea to a working product: multi-agent research systems, an Arabic financial sentiment model published at LREC 2026, and computer vision apps used live at a world final. Every project below runs live. Saudi national, based in Jeddah.</span>
+        <span data-l="en">I take AI from idea to a working product: multi-agent research systems, an Arabic financial sentiment model published at LREC 2026, and computer vision apps used live at a world final. Every project here runs live. Saudi national, based in Jeddah.</span>
         <span data-l="ar">أنقل الذكاء الاصطناعي من فكرة إلى منتج يعمل: أنظمة بحث متعددة الوكلاء، ونموذج لتحليل المشاعر المالية بالعربية منشور في LREC 2026، وتطبيقات رؤية حاسوبية استُخدمت مباشرة في نهائيات عالمية. كل مشروع هنا يمكنك تجربته مباشرة. سعودية الجنسية، مقيمة في جدة.</span>
       </p>
       <div class="ctas">
