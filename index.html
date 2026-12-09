@@ -6,7 +6,7 @@
 <script>
 /* small screens open in the laptop layout by default; the visitor can switch to the phone layout */
 (function(){
-  var small = Math.min(screen.width, screen.height) < 820, mode = 'desktop';
+  var small = Math.min(screen.width, screen.height) < 820 && !!(window.matchMedia && matchMedia('(pointer: coarse)').matches), mode = 'desktop';
   try { mode = localStorage.getItem('viewMode') || 'desktop'; } catch (e) {}
   if (small && mode === 'desktop') {
     document.getElementById('vp').setAttribute('content', 'width=1280');
@@ -42,7 +42,7 @@
   --shadow:0 30px 60px -32px rgba(13,21,38,.32);
   --radius-s:6px;
   --radius-l:18px;
-  --maxw:1280px;
+  --maxw:1360px;
   --display:"Fraunces",Georgia,serif;
   color-scheme:light;
 }
@@ -89,6 +89,7 @@ html[data-lang="ar"] .name-en,html[data-lang="ar"] .paper h3,html[data-lang="ar"
 .name-en{font-size:clamp(22px,2.6vw,30px);font-weight:400;margin:14px 0 0;color:var(--text);letter-spacing:.01em}
 .role{font-size:clamp(26px,3.2vw,38px);line-height:1.22;font-weight:500;margin:40px 0 18px;max-width:18ch}
 html[data-lang="ar"] .role{max-width:20ch;line-height:1.45}
+html[data-lang="ar"] .name-stack~.role,html[data-lang="ar"] .hero .role{font-size:clamp(26px,2.7vw,40px);max-width:30ch}
 .lede{color:var(--muted);max-width:46ch;margin:0 0 32px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
 .btn{background:var(--deep);display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:15px;font-weight:500;
@@ -294,17 +295,18 @@ html[data-lang="ar"] body{font-size:17.5px;line-height:1.85}
 /* ===== redesign: light, wide, interactive ===== */
 html[data-lang="ar"] body{font-family:"IBM Plex Sans Arabic","Inter",sans-serif}
 .role,.block h2.sec,.contact h2,.paper h3,.proj h3,.dash h3,.mini h3,.job h3{font-family:var(--display);font-weight:600;letter-spacing:-.015em}
-html[data-lang="ar"] .role,html[data-lang="ar"] .block h2.sec,html[data-lang="ar"] .contact h2{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;font-weight:700;letter-spacing:0}
+html[data-lang="ar"] .role,html[data-lang="ar"] .block h2.sec,html[data-lang="ar"] .contact h2{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;letter-spacing:0;line-height:1.4}
 html[data-lang="ar"] .paper h3,html[data-lang="ar"] .proj h3,html[data-lang="ar"] .dash h3,html[data-lang="ar"] .mini h3,html[data-lang="ar"] .job h3{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:600;letter-spacing:0}
 .lede,.block p.intro,.contact p{max-width:62ch}
-.role{max-width:22ch;font-size:clamp(30px,3.6vw,48px);line-height:1.1}
+.role{max-width:26ch;font-size:clamp(30px,3.6vw,48px);line-height:1.1}
 .eyebrow{color:var(--teal);background:var(--teal-soft);border-radius:6px;letter-spacing:.06em}
 section.block{border-top:0;position:relative}
 section.block:nth-of-type(even){background:rgba(255,255,255,.55)}
 #data .glyphs span{opacity:.5}
-.hero{position:relative;overflow:hidden;padding-block:64px 104px}
+.hero{position:relative;overflow:hidden;padding-block:40px 80px}
 .hero .wrap,.block .wrap{position:relative;z-index:1}
-.hero .wrap{grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
+.hero .wrap{grid-template-columns:1.25fr 1fr;gap:72px;align-items:center}
+@media (min-width:1100px){.wrap{padding-inline:40px}}
 @media (max-width:960px){.hero .wrap{grid-template-columns:1fr;gap:40px}}
 .projects{grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr))!important}
 
@@ -357,7 +359,7 @@ section.block:nth-of-type(even){background:rgba(255,255,255,.55)}
 
 /* layered name */
 .name-stack{position:relative;perspective:900px;margin:0}
-.name-stack .name-ar{font-size:clamp(76px,10.5vw,156px);line-height:1.05;transition:transform .35s cubic-bezier(.2,.8,.2,1);
+.name-stack .name-ar{font-size:clamp(60px,7.4vw,124px);line-height:1.15;white-space:nowrap;transition:transform .35s cubic-bezier(.2,.8,.2,1);
   transform:translate(calc(var(--px,0)*6px),calc(var(--py,0)*6px)) rotateY(calc(var(--px,0)*8deg)) rotateX(calc(var(--py,0)*-6deg))}
 .name-stack .name-echo{position:absolute;inset:0;color:var(--echo);
   transform:translate(calc(var(--px,0)*-22px),calc(var(--py,0)*-22px)) rotateY(calc(var(--px,0)*8deg)) rotateX(calc(var(--py,0)*-6deg))}
