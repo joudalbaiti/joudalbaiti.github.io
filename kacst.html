@@ -7,12 +7,12 @@
 <meta name="description" content="Live webcam motor exams for Parkinson's research: finger tapping, open–close hand, whole-hand movement, smile and pronation/supination, with MediaPipe tracking and movement metrics. Built by Joud Albaiti at KACST.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--night:#120E22;--deep:#1A1530;--raised:#241D3F;--line:#352B57;--text:#EEEAF6;--muted:#A9A1C4;
-  --teal:#A78BFA;--saffron:#E3B23C;color-scheme:dark}
+:root{--night:#EEF1F5;--deep:#FFFFFF;--raised:#E7EBF2;--line:#DCE1E8;--text:#0D1526;--muted:#4A5468;
+  --teal:#2346E8;--saffron:#B4530A;color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;background:var(--night);color:var(--text);font-family:"Readex Pro",system-ui,sans-serif;font-weight:300;font-size:16.5px;line-height:1.65}
+body{margin:0;background:var(--night);color:var(--text);font-family:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif;font-weight:400;font-size:16.5px;line-height:1.65}
 html[data-lang="en"] [data-l="ar"],html[data-lang="ar"] [data-l="en"]{display:none!important}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--saffron);outline-offset:3px;border-radius:4px}
@@ -21,7 +21,7 @@ a{color:inherit}
 header.top{display:flex;align-items:center;gap:16px;padding-block:22px}
 .back{color:var(--muted);text-decoration:none;font-size:15px}
 .back:hover{color:var(--text)}
-.lang{margin-inline-start:auto;font:inherit;font-size:14px;font-weight:500;color:var(--night);background:var(--teal);border:0;border-radius:999px;padding:6px 14px;cursor:pointer}
+.lang{margin-inline-start:auto;font:inherit;font-size:14px;font-weight:500;color:#fff;background:var(--teal);border:0;border-radius:999px;padding:6px 14px;cursor:pointer}
 h1{font-size:clamp(26px,3.4vw,38px);font-weight:500;line-height:1.2;margin:8px 0 10px}
 .sub{color:var(--muted);max-width:70ch;margin:0 0 28px}
 .layout{display:grid;grid-template-columns:320px 1fr;gap:28px;align-items:start;margin-bottom:56px}
@@ -31,14 +31,14 @@ h1{font-size:clamp(26px,3.4vw,38px);font-weight:500;line-height:1.2;margin:8px 0
 .exams{display:grid;gap:8px;margin-bottom:18px}
 .exam{display:flex;gap:10px;align-items:flex-start;text-align:start;font:inherit;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
 .exam small{display:block;color:var(--muted);font-size:13px;line-height:1.45}
-.exam[aria-pressed="true"]{border-color:var(--teal);background:rgba(167,139,250,.10)}
+.exam[aria-pressed="true"]{border-color:var(--teal);background:rgba(35,70,232,.08)}
 .exam .dot{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--muted);margin-top:4px}
 .exam[aria-pressed="true"] .dot{border-color:var(--teal);background:radial-gradient(circle,var(--teal) 45%,transparent 50%)}
 label{display:block;font-size:13.5px;color:var(--muted);margin:10px 0 4px}
 input,select{width:100%;font:inherit;font-size:15px;color:var(--text);background:var(--night);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
 .row3{display:grid;grid-template-columns:2fr 1fr 1.3fr;gap:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:15.5px;font-weight:500;text-decoration:none;padding:11px 20px;border-radius:999px;border:1px solid var(--line);color:var(--text);background:transparent;cursor:pointer}
-.btn.primary{background:var(--saffron);border-color:var(--saffron);color:var(--night);width:100%;margin-top:16px}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff;width:100%;margin-top:16px}
 [hidden]{display:none!important}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .stage{position:relative;background:#000;border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3}

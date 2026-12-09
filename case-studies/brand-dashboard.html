@@ -8,16 +8,16 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23120E22'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23A78BFA' font-family='sans-serif'%3EJ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --night:#120E22;--deep:#1A1530;--raised:#241D3F;--line:#352B57;
-  --text:#EEEAF6;--muted:#A9A1C4;--accent:#A78BFA;
-  --pos:#2FA98C;--neu:#7D7699;--neg:#E0705A;--s1:#8B5CF6;--s2:#CC9222;
-  color-scheme:dark;
+  --night:#EEF1F5;--deep:#FFFFFF;--raised:#E7EBF2;--line:#DCE1E8;
+  --text:#0D1526;--muted:#4A5468;--accent:#2346E8;
+  --pos:#0F7B5F;--neu:#8A93A3;--neg:#C2410C;--s1:#2346E8;--s2:#E8641F;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--night);color:var(--text);font-family:"Readex Pro",system-ui,sans-serif;font-weight:300;font-size:16px;line-height:1.6}
+body{margin:0;background:var(--night);color:var(--text);font-family:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif;font-weight:400;font-size:16px;line-height:1.6}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1200px;margin-inline:auto;padding-inline:24px}
@@ -27,25 +27,25 @@ header{padding-block:28px 8px}
 .back{font-size:14.5px;color:var(--muted);text-decoration:none}
 .back:hover{color:var(--text)}
 .lang{font:inherit;font-size:13.5px;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 14px;cursor:pointer}
-.lang:hover{border-color:var(--accent);box-shadow:0 0 18px rgba(167,139,250,.35)}
+.lang:hover{border-color:var(--accent);box-shadow:0 8px 20px -10px rgba(35,70,232,.5)}
 h1{font-size:clamp(26px,3.4vw,36px);font-weight:500;line-height:1.25;margin:14px 0 8px}
 .sub{color:var(--muted);max-width:72ch;margin:0}
 .note{display:inline-block;margin-top:10px;font-size:13.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 12px}
 .note a{color:var(--accent)}
 
-.filters{position:sticky;top:0;z-index:5;background:rgba(18,14,34,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding-block:14px;margin-top:18px;border-bottom:1px solid var(--line)}
+.filters{position:sticky;top:0;z-index:5;background:rgba(238,241,245,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding-block:14px;margin-top:18px;border-bottom:1px solid var(--line)}
 .filters .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
 .group{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .group > span{font-size:13.5px;color:var(--muted);margin-inline-end:4px}
 .seg{font:inherit;font-size:13.5px;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
 .seg:hover{color:var(--text);border-color:var(--muted)}
-.seg[aria-pressed="true"]{background:var(--accent);color:var(--night);border-color:var(--accent);font-weight:500}
+.seg[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:500}
 
 .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-block:22px}
 @media (max-width:980px){.kpis{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}}
 .kpi{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:14px 16px;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
-.kpi:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 0 22px rgba(167,139,250,.18)}
+.kpi:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 20px 40px -24px rgba(13,21,38,.35)}
 .kpi .l{font-size:13.5px;color:var(--muted)}
 .kpi .v{font-size:clamp(19px,1.9vw,24px);font-weight:600;line-height:1.3;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kpi .d{font-size:13px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -195,9 +195,9 @@ function kpis(){
 
 function base(){
   const rtl=L==='ar';
-  Chart.defaults.color=css('--muted'); Chart.defaults.font.family='"Readex Pro", system-ui, sans-serif'; Chart.defaults.font.size=12;
+  Chart.defaults.color=css('--muted'); Chart.defaults.font.family='"Inter","IBM Plex Sans Arabic", system-ui, sans-serif'; Chart.defaults.font.size=12;
   Chart.defaults.borderColor=css('--line');
-  return {rtl, tip:{rtl, textDirection:rtl?'rtl':'ltr', backgroundColor:'#0C0918', borderColor:css('--line'), borderWidth:1, padding:10, titleColor:css('--text'), bodyColor:css('--text')}};
+  return {rtl, tip:{rtl, textDirection:rtl?'rtl':'ltr', backgroundColor:'#0D1526', borderColor:css('--line'), borderWidth:1, padding:10, titleColor:css('--text'), bodyColor:css('--text')}};
 }
 
 function draw(){
@@ -210,14 +210,14 @@ function draw(){
   document.getElementById('capTime').textContent=t.capTime(rv.length);
   charts.time=new Chart(document.getElementById('cTime'),{type:'bar',data:{labels:allDays.map(fmtDay),datasets:ds},
     options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{...tip,filter:i=>i.raw>0}},
-      scales:{x:{stacked:true,reverse:rtl,grid:{display:false},ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:12}},y:{stacked:true,position:rtl?'right':'left',beginAtZero:true,ticks:{precision:0},grid:{color:'rgba(53,43,87,.55)'}}}}});
+      scales:{x:{stacked:true,reverse:rtl,grid:{display:false},ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:12}},y:{stacked:true,position:rtl?'right':'left',beginAtZero:true,ticks:{precision:0},grid:{color:'rgba(13,21,38,.08)'}}}}});
   // sentiment by case (100%)
   const tot=[0,1,2].map(c=>RECS.filter(r=>r[0]===c).length);
   charts.cs=new Chart(document.getElementById('cCase'),{type:'bar',data:{labels:t.cases,datasets:SK.map(k=>({label:t.sents[k],
       backgroundColor:[0,1,2].map(c=>COL[k]+((S.c<0||S.c===c)?'':'55')),borderColor:css('--deep'),borderWidth:{left:1,right:1},
       data:[0,1,2].map(c=>+(100*RECS.filter(r=>r[0]===c&&r[2]===k).length/tot[c]).toFixed(1)),barThickness:30}))},
     options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{...tip,callbacks:{label:i=>' '+i.dataset.label+': '+i.raw+'%'}}},
-      scales:{x:{stacked:true,max:100,reverse:rtl,ticks:{callback:v=>v+'%'},grid:{color:'rgba(53,43,87,.55)'}},y:{stacked:true,position:rtl?'right':'left',grid:{display:false},ticks:{color:css('--text')}}}}});
+      scales:{x:{stacked:true,max:100,reverse:rtl,ticks:{callback:v=>v+'%'},grid:{color:'rgba(13,21,38,.08)'}},y:{stacked:true,position:rtl?'right':'left',grid:{display:false},ticks:{color:css('--text')}}}}});
   // topics stacked by sentiment
   const agg={}; rv.forEach(r=>{const k=r[0]+'|'+r[3]; agg[k]=agg[k]||{c:r[0],k:r[3],P:0,U:0,N:0,n:0}; agg[k][r[2]]++; agg[k].n++;});
   const rows=Object.values(agg).sort((a,b)=>b.n-a.n).slice(0,S.c<0?10:12);
@@ -226,7 +226,7 @@ function draw(){
   charts.tp=new Chart(document.getElementById('cTopic'),{type:'bar',data:{labels:rows.map(r=>(S.c<0?short[r.c]+' ':'')+tName(r.c,r.k)),
       datasets:SK.filter(k=>S.s==='all'||S.s===k).map(k=>({label:t.sents[k],backgroundColor:COL[k],data:rows.map(r=>r[k]),borderColor:css('--deep'),borderWidth:{left:1,right:1},maxBarThickness:20}))},
     options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{...tip,mode:'index',intersect:false,filter:i=>i.raw>0}},
-      scales:{x:{stacked:true,reverse:rtl,beginAtZero:true,ticks:{precision:0},grid:{color:'rgba(53,43,87,.55)'}},y:{stacked:true,position:rtl?'right':'left',grid:{display:false},ticks:{color:css('--text'),autoSkip:false}}}}});
+      scales:{x:{stacked:true,reverse:rtl,beginAtZero:true,ticks:{precision:0},grid:{color:'rgba(13,21,38,.08)'}},y:{stacked:true,position:rtl?'right':'left',grid:{display:false},ticks:{color:css('--text'),autoSkip:false}}}}});
   // coffee: comments vs likes
   const co=RECS.filter(r=>r[0]===2); const tl=co.reduce((a,r)=>a+r[4],0); const g={};
   co.forEach(r=>{g[r[3]]=g[r[3]]||{n:0,l:0}; g[r[3]].n++; g[r[3]].l+=r[4];});
@@ -235,7 +235,7 @@ function draw(){
       {label:t.lgCom,backgroundColor:css('--s1'),borderRadius:4,data:ks.map(k=>+(100*g[k].n/co.length).toFixed(1)),maxBarThickness:16},
       {label:t.lgLik,backgroundColor:css('--s2'),borderRadius:4,data:ks.map(k=>+(100*g[k].l/tl).toFixed(1)),maxBarThickness:16}]},
     options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{...tip,mode:'index',intersect:false,callbacks:{label:i=>' '+i.dataset.label+': '+i.raw+'%'}}},
-      scales:{x:{reverse:rtl,beginAtZero:true,ticks:{callback:v=>v+'%'},grid:{color:'rgba(53,43,87,.55)'}},y:{position:rtl?'right':'left',grid:{display:false},ticks:{color:css('--text'),autoSkip:false}}}}});
+      scales:{x:{reverse:rtl,beginAtZero:true,ticks:{callback:v=>v+'%'},grid:{color:'rgba(13,21,38,.08)'}},y:{position:rtl?'right':'left',grid:{display:false},ticks:{color:css('--text'),autoSkip:false}}}}});
 }
 
 function texts(){
