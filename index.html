@@ -350,6 +350,38 @@ section.block:nth-of-type(even){background:rgba(255,255,255,.55)}
 .nav a[aria-current="page"]::after{content:"";position:absolute;inset-inline:0;bottom:-2px;height:2px;border-radius:2px;background:var(--teal)}
 @media (max-width:760px){.top.open .nav a[aria-current="page"]{color:var(--teal)}.top.open .nav a[aria-current="page"]::after{display:none}}
 @media (prefers-reduced-motion:reduce){.tabs main>section.tab-on{animation:none}}
+
+/* top bar with dropdowns (open on hover or tap) */
+.nav{align-items:center;gap:6px}
+.nav-top,.dd-btn{font:inherit;font-size:15px;color:var(--muted);background:none;border:0;cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;gap:6px;padding:10px 12px;border-radius:10px;transition:color .2s,background .2s}
+.nav-top:hover,.dd-btn:hover,.dd.open .dd-btn{color:var(--text);background:rgba(13,21,38,.05)}
+.nav .nav-top[aria-current="page"],.dd.current .dd-btn{color:var(--text);font-weight:600}
+.nav .nav-top[aria-current="page"]::after,.dd.current .dd-btn::after{content:"";position:absolute;inset-inline:12px;bottom:2px;height:2px;border-radius:2px;background:var(--teal)}
+.nav-top,.dd-btn{position:relative}
+.chev{width:12px;height:12px;transition:transform .25s}
+.dd.open .chev{transform:rotate(180deg)}
+.dd{position:relative}
+.dd-panel{position:absolute;top:calc(100% + 10px);inset-inline-start:-8px;min-width:340px;background:var(--deep);border:1px solid var(--line);
+  border-radius:18px;box-shadow:0 30px 60px -24px rgba(13,21,38,.35);padding:10px;display:grid;gap:2px;inset-inline-start:auto;inset-inline-end:-8px;
+  opacity:0;visibility:hidden;transform:translateY(8px) scale(.98);transform-origin:top;transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1),visibility .2s;z-index:30}
+.dd-panel::before{content:"";position:absolute;inset-inline:0;top:-14px;height:14px}
+.dd.open .dd-panel{opacity:1;visibility:visible;transform:none}
+@media (hover:hover){.dd:hover .dd-panel{opacity:1;visibility:visible;transform:none}.dd:hover .chev{transform:rotate(180deg)}}
+.dd-panel a{display:block;text-decoration:none;padding:12px 14px;border-radius:12px;color:var(--text);transition:background .15s}
+.dd-panel a:hover,.dd-panel a:focus-visible{background:var(--night)}
+.dd-panel a b{display:block;font-weight:600;font-size:15.5px}
+.dd-panel .dd-d{display:block;color:var(--muted);font-size:13.5px;margin-top:2px;line-height:1.5}
+.dd-panel a[aria-current="page"] b{color:var(--teal)}
+@media (max-width:760px){
+  .top .wrap{flex-wrap:wrap;height:auto;padding-block:10px 4px;row-gap:4px}
+  .nav{display:flex!important;order:3;width:100%;margin:0;overflow-x:auto;scrollbar-width:none;gap:2px}
+  .nav::-webkit-scrollbar{display:none}
+  .lang{margin-inline-start:auto}
+  .nav-top,.dd-btn{font-size:14.5px;padding:10px 10px;white-space:nowrap}
+  .dd{position:static}
+  .dd-panel{top:100%;inset-inline:12px;min-width:0}
+}
 /* floating letters */
 .glyphs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .glyphs span{position:absolute;font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;line-height:1;color:var(--glyph);opacity:.75;
@@ -415,16 +447,32 @@ section.block:nth-of-type(even){background:rgba(255,255,255,.55)}
   <div class="wrap">
     <a class="brand" href="#hero"><span data-l="en"><b>Joud</b> Albaiti</span><span data-l="ar"><b>جود</b> البيتي</span></a>
     <nav class="nav" id="siteNav" aria-label="Sections">
-      <a href="#hero"><span data-l="en">Home</span><span data-l="ar">الرئيسية</span></a>
-      <a href="#work"><span data-l="en">Projects</span><span data-l="ar">المشاريع</span></a>
-      <a href="#research"><span data-l="en">Research</span><span data-l="ar">البحث</span></a>
-      <a href="#experience"><span data-l="en">Experience</span><span data-l="ar">الخبرات</span></a>
-      <a href="#data"><span data-l="en">Data</span><span data-l="ar">البيانات</span></a>
-      <a href="#cases"><span data-l="en">Case studies</span><span data-l="ar">دراسات حالة</span></a>
-      <a href="#courses"><span data-l="en">Courses</span><span data-l="ar">الدورات</span></a>
-      <a href="#contact"><span data-l="en">Contact</span><span data-l="ar">تواصل</span></a>
+      <a class="nav-top" href="#hero"><span data-l="en">Home</span><span data-l="ar">الرئيسية</span></a>
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false"><span data-l="en">Work</span><span data-l="ar">أعمالي</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="dd-panel">
+          <a href="#work"><b><span data-l="en">AI projects</span><span data-l="ar">مشاريع الذكاء الاصطناعي</span></b><span class="dd-d"><span data-l="en">Agents, Arabic NLP and computer vision you can try live</span><span data-l="ar">وكلاء ومعالجة لغة عربية ورؤية حاسوبية تجربها مباشرة</span></span></a>
+          <a href="#research"><b><span data-l="en">Research</span><span data-l="ar">البحث</span></b><span class="dd-d"><span data-l="en">My LREC 2026 paper on Arabic financial sentiment</span><span data-l="ar">ورقتي في LREC 2026 عن المشاعر المالية بالعربية</span></span></a>
+          <a href="#paper-demo"><b><span data-l="en">Try the model</span><span data-l="ar">جرّب النموذج</span></b><span class="dd-d"><span data-l="en">Paste Arabic market news and get its sentiment</span><span data-l="ar">الصق خبرًا ماليًا بالعربية وشاهد تصنيفه</span></span></a>
+          <a href="#cases"><b><span data-l="en">Case studies</span><span data-l="ar">دراسات حالة</span></b><span class="dd-d"><span data-l="en">What the audience said about three Saudi brand trends</span><span data-l="ar">ماذا قال الجمهور عن ثلاثة ترندات سعودية</span></span></a>
+        </div>
+      </div>
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false"><span data-l="en">Data</span><span data-l="ar">البيانات</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="dd-panel">
+          <a href="#data"><b><span data-l="en">The data behind the AI</span><span data-l="ar">البيانات خلف الذكاء الاصطناعي</span></b><span class="dd-d"><span data-l="en">Pipelines, databases and a dashboard you can filter</span><span data-l="ar">خطوط بيانات وقواعدها ولوحة تفلترها بنفسك</span></span></a>
+          <a href="dashboard.html"><b><span data-l="en">Full F&amp;B dashboard</span><span data-l="ar">لوحة الأغذية الكاملة</span></b><span class="dd-d"><span data-l="en">Sales, quality, forecasting and anomaly detection</span><span data-l="ar">المبيعات والجودة والتنبؤ ورصد الشواذ</span></span></a>
+        </div>
+      </div>
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false"><span data-l="en">About</span><span data-l="ar">عني</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="dd-panel">
+          <a href="#experience"><b><span data-l="en">Experience</span><span data-l="ar">الخبرات</span></b><span class="dd-d"><span data-l="en">Where I have built AI and data systems</span><span data-l="ar">أين بنيت أنظمة الذكاء الاصطناعي والبيانات</span></span></a>
+          <a href="#courses"><b><span data-l="en">Courses and skills</span><span data-l="ar">الدورات والمهارات</span></b><span class="dd-d"><span data-l="en">Tools I use and what I am learning now</span><span data-l="ar">الأدوات التي أستخدمها وما أتعلمه الآن</span></span></a>
+        </div>
+      </div>
+      <a class="nav-top" href="#contact"><span data-l="en">Contact</span><span data-l="ar">تواصل</span></a>
     </nav>
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span data-l="en">Menu</span><span data-l="ar">القائمة</span></button>
     <button class="lang" id="langBtn" type="button"><span data-l="en" lang="ar">العربية</span><span data-l="ar" lang="en">English</span></button>
   </div>
 </header>
@@ -1125,7 +1173,8 @@ section.block:nth-of-type(even){background:rgba(255,255,255,.55)}
       if (!sec) sec = document.getElementById('hero');
       var tab = tabOf(sec);
       secs.forEach(function(x){ var on = tabOf(x) === tab; if (on !== x.classList.contains('tab-on')) x.classList.toggle('tab-on', on); });
-      links.forEach(function(a){ if (a.getAttribute('href').slice(1) === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+      links.forEach(function(a){ var h = a.getAttribute('href'); if (h.charAt(0) === '#' && h.slice(1) === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+      document.querySelectorAll('#siteNav .dd').forEach(function(d){ d.classList.toggle('current', !!d.querySelector('a[aria-current]')); });
       if (scroll !== false) {
         if (el && el !== sec && el.closest('main')) el.scrollIntoView({block: 'start'});
         else window.scrollTo(0, 0);
@@ -1153,6 +1202,20 @@ section.block:nth-of-type(even){background:rgba(255,255,255,.55)}
     function go(mode){ try { localStorage.setItem('viewMode', mode); } catch (e) {} location.reload(); }
     toPhone.addEventListener('click', function(){ go('phone'); });
     toLaptop.addEventListener('click', function(){ go('desktop'); });
+  })();
+
+  /* ---------- dropdowns: hover on laptop, tap on touch ---------- */
+  (function(){
+    var dds = document.querySelectorAll('#siteNav .dd');
+    function closeAll(except){ dds.forEach(function(d){ if (d !== except) { d.classList.remove('open'); d.querySelector('.dd-btn').setAttribute('aria-expanded', 'false'); } }); }
+    dds.forEach(function(d){
+      var btn = d.querySelector('.dd-btn');
+      btn.addEventListener('click', function(e){ e.stopPropagation(); var o = !d.classList.contains('open'); closeAll(d); d.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); });
+      d.querySelectorAll('.dd-panel a').forEach(function(a){ a.addEventListener('click', function(){ closeAll(); }); });
+    });
+    document.addEventListener('click', function(e){ if (!e.target.closest || !e.target.closest('.dd')) closeAll(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeAll(); });
+    window.addEventListener('scroll', function(){ closeAll(); }, {passive: true});
   })();
   /* ---------- phone menu ---------- */
   var top = document.getElementById('top'), mb = document.getElementById('menuBtn');
