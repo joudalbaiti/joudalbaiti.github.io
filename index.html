@@ -2,7 +2,19 @@
 <html lang="en" dir="ltr" data-lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" id="vp" content="width=device-width, initial-scale=1">
+<script>
+/* small screens open in the laptop layout by default; the visitor can switch to the phone layout */
+(function(){
+  var small = Math.min(screen.width, screen.height) < 820, mode = 'desktop';
+  try { mode = localStorage.getItem('viewMode') || 'desktop'; } catch (e) {}
+  if (small && mode === 'desktop') {
+    document.getElementById('vp').setAttribute('content', 'width=1280');
+    document.documentElement.classList.add('force-desktop');
+  }
+  if (small) document.documentElement.classList.add('small-screen');
+})();
+</script>
 <title>Joud Albaiti · AI Engineer</title>
 <meta name="description" content="Joud Albaiti, AI engineer in Jeddah building Arabic NLP and LLM systems for Saudi and GCC markets. LREC 2026 author.">
 <meta property="og:title" content="Joud Albaiti, AI Engineer">
@@ -314,6 +326,16 @@ section.block:nth-of-type(even){background:rgba(255,255,255,.55)}
   .top.open .nav a{padding:14px 4px;border-bottom:1px solid var(--line);color:var(--text)}
   .top.open .nav a:last-child{border-bottom:0}
 }
+
+/* laptop / phone view switch (small screens only) */
+.view-toggle{display:none;position:fixed;z-index:20;inset-inline-end:16px;bottom:16px;align-items:center;gap:8px;
+  font:inherit;font-size:14px;font-weight:600;color:#fff;background:var(--text);border:0;border-radius:999px;
+  padding:12px 18px;min-height:44px;cursor:pointer;box-shadow:0 12px 28px -10px rgba(13,21,38,.5)}
+.view-toggle svg{width:18px;height:18px}
+.small-screen .view-toggle{display:inline-flex}
+.force-desktop .view-toggle{font-size:38px;padding:30px 46px;gap:20px;inset-inline-end:40px;bottom:40px}
+.force-desktop .view-toggle svg{width:46px;height:46px}
+.view-toggle[hidden]{display:none!important}
 /* floating letters */
 .glyphs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .glyphs span{position:absolute;font-family:"Reem Kufi",sans-serif;font-weight:700;line-height:1;color:var(--glyph);opacity:.75;
@@ -845,6 +867,14 @@ section.block:nth-of-type(even){background:rgba(255,255,255,.55)}
 </section>
 </main>
 
+<button class="view-toggle" id="viewToggle" type="button">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+  <span data-l="en">Phone view</span><span data-l="ar">عرض الجوال</span>
+</button>
+<button class="view-toggle" id="viewToggle2" type="button" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>
+  <span data-l="en">Laptop view</span><span data-l="ar">عرض اللابتوب</span>
+</button>
 <footer>
   <div class="wrap">
     <span><span data-l="en">Joud Albaiti, Jeddah, Saudi Arabia</span><span data-l="ar">جود البيتي، جدة، المملكة العربية السعودية</span></span>
@@ -1065,6 +1095,17 @@ section.block:nth-of-type(even){background:rgba(255,255,255,.55)}
   var isAr = function(){ return document.documentElement.getAttribute('data-lang') === 'ar'; };
 
 
+
+  /* ---------- laptop / phone view switch ---------- */
+  (function(){
+    var forced = document.documentElement.classList.contains('force-desktop');
+    var toPhone = document.getElementById('viewToggle'), toLaptop = document.getElementById('viewToggle2');
+    if (!toPhone) return;
+    toPhone.hidden = !forced; toLaptop.hidden = forced;
+    function go(mode){ try { localStorage.setItem('viewMode', mode); } catch (e) {} location.reload(); }
+    toPhone.addEventListener('click', function(){ go('phone'); });
+    toLaptop.addEventListener('click', function(){ go('desktop'); });
+  })();
   /* ---------- phone menu ---------- */
   var top = document.getElementById('top'), mb = document.getElementById('menuBtn');
   if (top && mb) {
