@@ -336,6 +336,18 @@ section.block:nth-of-type(even){background:rgba(255,255,255,.55)}
 .force-desktop .view-toggle{font-size:38px;padding:30px 46px;gap:20px;inset-inline-end:40px;bottom:40px}
 .force-desktop .view-toggle svg{width:46px;height:46px}
 .view-toggle[hidden]{display:none!important}
+
+/* one section at a time, chosen from the top bar */
+.tabs main>section:not(.tab-on){display:none}
+.tabs main>section.tab-on{animation:tabIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes tabIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.tabs main{min-height:calc(100vh - 64px - 80px)}
+.tabs main>section.block.tab-on{background:transparent}
+.nav a{position:relative;padding-block:6px;transition:color .2s}
+.nav a[aria-current="page"]{color:var(--text);font-weight:600}
+.nav a[aria-current="page"]::after{content:"";position:absolute;inset-inline:0;bottom:-2px;height:2px;border-radius:2px;background:var(--teal)}
+@media (max-width:760px){.top.open .nav a[aria-current="page"]{color:var(--teal)}.top.open .nav a[aria-current="page"]::after{display:none}}
+@media (prefers-reduced-motion:reduce){.tabs main>section.tab-on{animation:none}}
 /* floating letters */
 .glyphs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .glyphs span{position:absolute;font-family:"Reem Kufi",sans-serif;font-weight:700;line-height:1;color:var(--glyph);opacity:.75;
@@ -401,6 +413,7 @@ section.block:nth-of-type(even){background:rgba(255,255,255,.55)}
   <div class="wrap">
     <a class="brand" href="#hero"><span data-l="en"><b>Joud</b> Albaiti</span><span data-l="ar"><b>جود</b> البيتي</span></a>
     <nav class="nav" id="siteNav" aria-label="Sections">
+      <a href="#hero"><span data-l="en">Home</span><span data-l="ar">الرئيسية</span></a>
       <a href="#work"><span data-l="en">Projects</span><span data-l="ar">المشاريع</span></a>
       <a href="#research"><span data-l="en">Research</span><span data-l="ar">البحث</span></a>
       <a href="#experience"><span data-l="en">Experience</span><span data-l="ar">الخبرات</span></a>
@@ -813,7 +826,7 @@ section.block:nth-of-type(even){background:rgba(255,255,255,.55)}
   </div>
 </section>
 
-<section class="block" id="skills">
+<section class="block" id="skills" data-tab="courses">
   <div class="wrap">
     <div>
       <h2 class="sec"><span data-l="en">What I work with</span><span data-l="ar">الأدوات التي أعمل بها</span></h2>
@@ -878,7 +891,7 @@ section.block:nth-of-type(even){background:rgba(255,255,255,.55)}
 <footer>
   <div class="wrap">
     <span><span data-l="en">Joud Albaiti, Jeddah, Saudi Arabia</span><span data-l="ar">جود البيتي، جدة، المملكة العربية السعودية</span></span>
-    <a href="#hero"><span data-l="en">Back to top</span><span data-l="ar">العودة للأعلى</span></a>
+    <a href="#top" data-top><span data-l="en">Back to top</span><span data-l="ar">العودة للأعلى</span></a>
   </div>
 </footer>
 
@@ -1096,6 +1109,39 @@ section.block:nth-of-type(even){background:rgba(255,255,255,.55)}
 
 
 
+
+  /* ---------- tabs: show one section at a time ---------- */
+  (function(){
+    var main = document.querySelector('main'); if (!main) return;
+    var secs = Array.prototype.slice.call(main.children).filter(function(e){ return e.tagName === 'SECTION'; });
+    var tabOf = function(sec){ return sec.getAttribute('data-tab') || sec.id; };
+    var links = document.querySelectorAll('#siteNav a');
+    document.documentElement.classList.add('tabs');
+    function show(hash, scroll){
+      var id = (hash || '').replace('#', '') || 'hero', el = document.getElementById(id);
+      var sec = el && el.closest ? el.closest('main > section') : null;
+      if (!sec) sec = document.getElementById('hero');
+      var tab = tabOf(sec);
+      secs.forEach(function(x){ var on = tabOf(x) === tab; if (on !== x.classList.contains('tab-on')) x.classList.toggle('tab-on', on); });
+      links.forEach(function(a){ if (a.getAttribute('href').slice(1) === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+      if (scroll !== false) {
+        if (el && el !== sec && el.closest('main')) el.scrollIntoView({block: 'start'});
+        else window.scrollTo(0, 0);
+      }
+      if (tab === 'data' && window.replayMini) window.replayMini();
+    }
+    document.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+      if (a.hasAttribute('data-top')) { e.preventDefault(); window.scrollTo({top: 0, behavior: 'smooth'}); return; }
+      var h = a.getAttribute('href'); if (h.length < 2 || !document.getElementById(h.slice(1))) return;
+      e.preventDefault();
+      if (location.hash !== h) history.pushState(null, '', h);
+      show(h);
+    });
+    window.addEventListener('popstate', function(){ show(location.hash); });
+    window.addEventListener('hashchange', function(){ show(location.hash); });
+    show(location.hash, !!location.hash);
+  })();
   /* ---------- laptop / phone view switch ---------- */
   (function(){
     var forced = document.documentElement.classList.contains('force-desktop');
@@ -1221,6 +1267,7 @@ section.block:nth-of-type(even){background:rgba(255,255,255,.55)}
     });
   }
   draw();
+  window.replayMini = function(){ bBox.querySelectorAll('.bar').forEach(function(b){ b.style.transition = 'none'; b.style.height = '0'; }); void bBox.offsetHeight; bBox.querySelectorAll('.bar').forEach(function(b){ b.style.transition = ''; }); requestAnimationFrame(draw); };
   var lb = document.getElementById('langBtn');
   if (lb) lb.addEventListener('click', function(){ setTimeout(draw, 0); });
 })();
