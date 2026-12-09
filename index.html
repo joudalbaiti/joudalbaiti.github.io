@@ -382,6 +382,16 @@ section.block:nth-of-type(even){background:rgba(255,255,255,.55)}
   .dd{position:static}
   .dd-panel{top:100%;inset-inline:12px;min-width:0}
 }
+
+/* big laptop screens: scale the whole page up so it fills the screen instead of floating in the middle */
+@media (min-width:1600px){html{zoom:1.12}}
+@media (min-width:1800px){html{zoom:1.22}}
+@media (min-width:2200px){html{zoom:1.4}}
+/* proof row: three equal columns with dividers so short numbers don't float */
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.proof li{display:flex;flex-direction:column;align-items:flex-start;padding-inline:16px;border-inline-start:1px solid var(--line)}
+.proof li:first-child{padding-inline-start:0;border-inline-start:0}
+.proof b{font-size:26px;line-height:1.2;color:var(--teal)}
 /* floating letters */
 .glyphs{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .glyphs span{position:absolute;font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;line-height:1;color:var(--glyph);opacity:.75;
